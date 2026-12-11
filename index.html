@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <title>두더지와 햄찌의 여행가이드</title>
-<meta name="claude:search" content="부산에서 광주 유스퀘어까지 가는 여행 일정 플래너. 일정 추가·수정·삭제·완료 체크·메모, 준비물 체크리스트, 카카오맵·네이버지도 연결, 원하는 날짜 카운트다운, 만나는 날 날씨, 봄·여름·가을·겨울 테마 설정을 제공합니다.">
+<meta name="claude:search" content="부산에서 광주 유스퀘어까지 가는 여행 일정 플래너. 일정 추가·수정·삭제·완료 체크·메모, 준비물 체크리스트, 카카오맵·네이버지도 연결, 원하는 날짜 카운트다운, 지역·날짜별 날씨와 옷차림, 봄·여름·가을·겨울 테마 설정을 제공합니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--primary:#c0392b;--label:#14532d;--btn:#1f7a45;--accent:#f4c95d;--accent-ink:#4a3200;--card:#fff8ec;--line:#d9c9a3;--dash:#e6d7b5;--note:#6b5b3a;--h1:#fff8ec;--sub:#f4c95d;--ink:#2b2b2b;--pc:#fff;
@@ -32,8 +32,8 @@ h1 img.ico{height:1.5em;width:auto;display:block}
 .count b{display:block;font-size:1.7rem}
 .count span{font-size:.75rem}
 label{display:block;font-size:.8rem;color:var(--label);margin:8px 0 3px;font-weight:700}
-input{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);font-family:inherit}
-input:focus{outline:none;border-color:var(--btn)}
+input,select{width:100%;padding:10px;border:2px solid var(--line);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--btn)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 button,a.btn{display:inline-block;border:0;border-radius:10px;padding:9px 12px;font-size:.88rem;font-weight:700;cursor:pointer;text-decoration:none;font-family:inherit;color:#fff;background:var(--btn);margin:4px 4px 0 0}
 button.red,a.red{background:var(--primary)}
@@ -91,9 +91,10 @@ input[type=checkbox]{width:22px;height:22px;padding:0;flex:none;accent-color:var
 .ck button{margin:0;padding:6px 10px}
 .addrow{display:flex;gap:8px;align-items:center}
 .addrow button{margin:0;white-space:nowrap}
-.wx{display:flex;gap:12px;align-items:center}
+.wx{display:flex;gap:12px;align-items:center;margin-top:12px}
 .wx .big{font-size:2.4rem;line-height:1}
 .wx div{line-height:1.6}
+.wx .tip{display:block;margin-top:2px}
 dialog.dlg{border:3px solid var(--accent);border-radius:16px;background:var(--card);color:var(--ink);padding:18px;width:min(320px,90vw);text-align:center}
 dialog.dlg::backdrop{background:#0006}
 .dq{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:1.1rem;color:var(--primary)}
@@ -107,8 +108,12 @@ dialog.dlg::backdrop{background:#0006}
 <div class="row"><div><label for="cdDate">목표 날짜</label><input type="date" id="cdDate"></div><div><label for="cdName">이름 (선택)</label><input id="cdName" maxlength="20" placeholder="예: 여행 출발"></div></div>
 </section>
 
-<section class="card" id="wxCard" hidden>
-<h2>🌤 만나는 날 날씨 (광주 기준)</h2>
+<section class="card" id="wxCard">
+<h2 id="wxTitle">🌤 날씨</h2>
+<div class="row">
+<div><label for="wxRegion">지역</label><select id="wxRegion"></select></div>
+<div><label for="wxDate">날짜</label><input type="date" id="wxDate"></div>
+</div>
 <div id="wx" class="wx" aria-live="polite"></div>
 </section>
 
@@ -179,8 +184,8 @@ dialog.dlg::backdrop{background:#0006}
 <script>
 (function(){
 var BASE="https://ndpzvqqbhsyftvvftdou.supabase.co/rest/v1/",PK="sb_publishable_Vdu51f637NdJSf2DlkzEVQ_8uRrtZdR";
-var WX="https://api.open-meteo.com/v1/forecast?latitude=35.16&longitude=126.88&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=16";
-var items=[],checks=[],editingId=null,loaded=false,delId=null,wxData=null;
+var REGIONS=[["서울",37.57,126.98],["인천",37.46,126.71],["수원",37.26,127.03],["춘천",37.88,127.73],["강릉",37.75,128.88],["대전",36.35,127.38],["청주",36.64,127.49],["전주",35.82,127.15],["광주",35.16,126.88],["목포",34.81,126.39],["여수",34.76,127.66],["대구",35.87,128.6],["포항",36.02,129.37],["울산",35.54,129.31],["부산",35.18,129.08],["창원",35.23,128.68],["제주",33.5,126.53]];
+var items=[],checks=[],editingId=null,loaded=false,delId=null,wxCache={},wxTok=0;
 var DEFAULTS=[
 {date:"2026-12-25",time:"09:00",title:"부산 출발",place:"부산역"},
 {date:"2026-12-25",time:"12:30",title:"광주 유스퀘어 도착, 점심",place:"광주 유스퀘어"},
@@ -191,20 +196,30 @@ function enc(s){return encodeURIComponent(s)}
 function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
 function escA(s){return esc(s).replace(/"/g,"&quot;")}
 function status(m){$("st").textContent=m||""}
+
+/* ---------- Supabase 요청 ---------- */
 function req(t,method,qs,body){
 var h={"apikey":PK,"Content-Type":"application/json"};
-if(method==="POST"||method==="PATCH")h["Prefer"]="return=representation";
+if(method!=="GET")h["Prefer"]="return=representation";
 return fetch(BASE+t+(qs||""),{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){
-if(!r.ok)return r.text().then(function(x){throw new Error(r.status+" "+x)});
-if(r.status===204)return null;
+if(!r.ok)return r.text().then(function(x){var m=x;try{var o=JSON.parse(x);m=o.message||o.hint||x}catch(_){}var er=new Error(m);er.status=r.status;throw er});
 return r.text().then(function(x){return x?JSON.parse(x):null})})}
+/* 권한(RLS) 때문에 0행만 바뀌면 서버는 오류 없이 빈 결과를 돌려주므로 직접 실패로 처리 */
+function chg(r){if(!r||!r.length){var er=new Error("0 rows");er.rls=true;throw er}return r}
+function why(e){
+var m=String(e&&e.message||e),s=e&&e.status;
+if(e&&e.rls)return "Supabase 권한(RLS 정책)이 막고 있어서 반영되지 않았어요.";
+if(s===401||s===403||/row-level security|permission denied/i.test(m))return "Supabase 권한(RLS 정책)이 막고 있어요.";
+if(/column|schema cache/i.test(m))return "테이블에 memo 또는 done 칸이 없어요.";
+if(s===404)return "테이블을 찾을 수 없어요.";
+return m.slice(0,120)}
 var days=["일","월","화","수","목","금","토"];
 function fmtDate(d){var p=d.split("-");if(p.length<3)return d;var dt=new Date(+p[0],+p[1]-1,+p[2]);return (+p[1])+"월 "+(+p[2])+"일 ("+days[dt.getDay()]+")"}
 function kakaoSearch(q){return "https://map.kakao.com/?q="+enc(q)}
 function naverSearch(q){return "https://map.naver.com/p/search/"+enc(q)}
 
 /* ---------- 일정 ---------- */
-function load(){return req("trip_items","GET","?select=*&order=date.asc,time.asc,id.asc").then(function(rows){items=rows||[];loaded=true;status("");render()}).catch(function(e){loaded=true;status("일정을 불러오지 못했어요. ("+String(e&&e.message||e).slice(0,160)+")");render()})}
+function load(){return req("trip_items","GET","?select=*&order=date.asc,time.asc,id.asc").then(function(rows){items=rows||[];loaded=true;status("");render()}).catch(function(e){loaded=true;status("일정을 불러오지 못했어요. "+why(e));render()})}
 function render(){
 var box=$("list");
 if(!loaded&&!items.length){box.innerHTML='<div class="empty">불러오는 중… 🎅</div>';return}
@@ -213,28 +228,28 @@ items.sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)});
 box.innerHTML=items.map(function(it){
 var p=it.place?'<em>📍 '+esc(it.place)+'</em><br><a class="btn kakao" target="_blank" rel="noopener" href="'+kakaoSearch(it.place)+'">카카오맵</a><a class="btn naver" target="_blank" rel="noopener" href="'+naverSearch(it.place)+'">네이버지도</a>':'';
 var m=it.memo?'<span class="memo">📝 '+esc(it.memo)+'</span>':'';
-if(String(it.id)===editingId){return '<div class="item"><div class="info"><div class="row"><div><label>날짜</label><input type="date" id="ed-date" value="'+escA(it.date)+'"></div><div><label>시간</label><input type="time" id="ed-time" value="'+escA(it.time)+'"></div></div><label>일정</label><input id="ed-title" value="'+escA(it.title)+'"><label>가게명 또는 주소</label><input id="ed-place" value="'+escA(it.place||"")+'"><label>메모</label><input id="ed-memo" maxlength="200" value="'+escA(it.memo||"")+'"><button data-act="save" data-id="'+it.id+'">저장</button><button class="gold" data-act="cancel" data-id="'+it.id+'">취소</button></div></div>'}
-return '<div class="item'+(it.done?' done':'')+'"><input type="checkbox" data-act="tog" data-id="'+it.id+'"'+(it.done?' checked':'')+' aria-label="다녀왔어요"><div class="when">'+esc(fmtDate(it.date))+'<small>'+esc(it.time)+'</small></div><div class="info"><b>'+esc(it.title)+'</b>'+m+p+'</div><div class="acts"><button class="gold" data-act="edit" data-id="'+it.id+'" aria-label="수정">수정</button><button class="red" data-act="del" data-id="'+it.id+'" aria-label="삭제">삭제</button></div></div>'
+if(String(it.id)===editingId){return '<div class="item"><div class="info"><div class="row"><div><label>날짜</label><input type="date" id="ed-date" value="'+escA(it.date)+'"></div><div><label>시간</label><input type="time" id="ed-time" value="'+escA(String(it.time||"").slice(0,5))+'"></div></div><label>일정</label><input id="ed-title" value="'+escA(it.title)+'"><label>가게명 또는 주소</label><input id="ed-place" value="'+escA(it.place||"")+'"><label>메모</label><input id="ed-memo" maxlength="200" value="'+escA(it.memo||"")+'"><button data-act="save" data-id="'+escA(it.id)+'">저장</button><button class="gold" data-act="cancel" data-id="'+escA(it.id)+'">취소</button></div></div>'}
+return '<div class="item'+(it.done?' done':'')+'"><input type="checkbox" data-act="tog" data-id="'+escA(it.id)+'"'+(it.done?' checked':'')+' aria-label="다녀왔어요"><div class="when">'+esc(fmtDate(it.date))+'<small>'+esc(String(it.time||"").slice(0,5))+'</small></div><div class="info"><b>'+esc(it.title)+'</b>'+m+p+'</div><div class="acts"><button class="gold" data-act="edit" data-id="'+escA(it.id)+'" aria-label="수정">수정</button><button class="red" data-act="del" data-id="'+escA(it.id)+'" aria-label="삭제">삭제</button></div></div>'
 }).join("");
 }
 function doDel(id){
 status("삭제 중…");
-req("trip_items","DELETE","?id=eq."+id).then(function(){items=items.filter(function(x){return String(x.id)!==id});if(editingId===id)editingId=null;status("");render()}).catch(function(){status("삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.")});
+req("trip_items","DELETE","?id=eq."+enc(id)).then(chg).then(function(){items=items.filter(function(x){return String(x.id)!==id});if(editingId===id)editingId=null;status("");render()}).catch(function(er){status("삭제하지 못했어요. "+why(er));load()});
 }
 $("list").addEventListener("click",function(e){
 var a=e.target.getAttribute&&e.target.getAttribute("data-act"),id=e.target.getAttribute&&e.target.getAttribute("data-id");
 if(!a)return;
-if(id&&!/^\d+$/.test(id))return;
-var fail=function(){status("저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.")};
-if(a==="seed"){status("저장 중…");req("trip_items","POST","",DEFAULTS).then(function(r){items=r||[];status("");render()}).catch(fail)}
-else if(a==="tog"){var v=e.target.checked;items.forEach(function(x){if(String(x.id)===id)x.done=v});render();req("trip_items","PATCH","?id=eq."+id,{done:v}).catch(function(){fail();load()})}
+if(id&&!/^[\w-]+$/.test(id))return;
+var fail=function(er,re){status("저장하지 못했어요. "+why(er));if(re)load()};
+if(a==="seed"){status("저장 중…");req("trip_items","POST","",DEFAULTS).then(function(r){items=r||[];status("");render()}).catch(function(er){fail(er,false)})}
+else if(a==="tog"){var v=e.target.checked;items.forEach(function(x){if(String(x.id)===id)x.done=v});render();req("trip_items","PATCH","?id=eq."+enc(id),{done:v}).then(chg).catch(function(er){fail(er,true)})}
 else if(a==="del"){delId=id;var d=$("dlg");if(d.showModal)d.showModal();else if(confirm("정말 삭제햄까요?"))doDel(id)}
 else if(a==="edit"){editingId=id;render()}
 else if(a==="cancel"){editingId=null;render()}
 else if(a==="save"){var t=$("ed-title").value.trim();if(!t){$("ed-title").focus();return}
 var body={date:$("ed-date").value,time:$("ed-time").value,title:t,place:$("ed-place").value.trim(),memo:$("ed-memo").value.trim()};
 if(!body.date||!body.time){status("날짜와 시간을 입력해 주세요.");return}
-status("저장 중…");req("trip_items","PATCH","?id=eq."+id,body).then(function(r){items=items.map(function(x){return String(x.id)===id?(r&&r[0]?r[0]:x):x});editingId=null;status("");render()}).catch(fail)}
+status("저장 중…");req("trip_items","PATCH","?id=eq."+enc(id),body).then(chg).then(function(r){items=items.map(function(x){return String(x.id)===id?r[0]:x});editingId=null;status("");render()}).catch(function(er){fail(er,false)})}
 });
 $("dlgYes").addEventListener("click",function(){$("dlg").close();if(delId){var i=delId;delId=null;doDel(i)}});
 $("dlgNo").addEventListener("click",function(){delId=null;$("dlg").close()});
@@ -244,25 +259,25 @@ if(!t){$("title").focus();return}
 var row={date:$("date").value||"2026-12-25",time:$("time").value||"00:00",title:t,place:$("place").value.trim()};
 var m=$("memo").value.trim();if(m)row.memo=m;
 status("저장 중…");
-req("trip_items","POST","",row).then(function(r){if(r&&r[0])items.push(r[0]);status("");render();$("title").value="";$("place").value="";$("memo").value=""}).catch(function(){status("저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.")});
+req("trip_items","POST","",row).then(chg).then(function(r){items.push(r[0]);status("");render();$("title").value="";$("place").value="";$("memo").value=""}).catch(function(er){status("저장하지 못했어요. "+why(er))});
 });
 
 /* ---------- 준비물 체크리스트 ---------- */
-function loadCk(){return req("trip_checklist","GET","?select=*&order=id.asc").then(function(r){checks=r||[];$("ckSt").textContent="";renderCk()}).catch(function(){$("ckSt").textContent="체크리스트를 불러오지 못했어요."})}
+function loadCk(){return req("trip_checklist","GET","?select=*&order=id.asc").then(function(r){checks=r||[];$("ckSt").textContent="";renderCk()}).catch(function(e){$("ckSt").textContent="체크리스트를 불러오지 못했어요. "+why(e)})}
 function renderCk(){
-$("ckList").innerHTML=checks.length?checks.map(function(c){return '<div class="ck'+(c.done?' done':'')+'"><input type="checkbox" data-ck="tog" data-id="'+c.id+'"'+(c.done?' checked':'')+' aria-label="챙겼어요"><span>'+esc(c.text)+'</span><button class="red" data-ck="rm" data-id="'+c.id+'" aria-label="삭제">✕</button></div>'}).join(""):'<div class="empty">아직 준비물이 없어요. 위에서 추가해 보세요.</div>';
+$("ckList").innerHTML=checks.length?checks.map(function(c){return '<div class="ck'+(c.done?' done':'')+'"><input type="checkbox" data-ck="tog" data-id="'+escA(c.id)+'"'+(c.done?' checked':'')+' aria-label="챙겼어요"><span>'+esc(c.text)+'</span><button class="red" data-ck="rm" data-id="'+escA(c.id)+'" aria-label="삭제">✕</button></div>'}).join(""):'<div class="empty">아직 준비물이 없어요. 위에서 추가해 보세요.</div>';
 }
 $("ckAdd").addEventListener("click",function(){
 var t=$("ckIn").value.trim();if(!t){$("ckIn").focus();return}
-req("trip_checklist","POST","",{text:t,done:false}).then(function(r){if(r&&r[0])checks.push(r[0]);$("ckIn").value="";$("ckSt").textContent="";renderCk()}).catch(function(){$("ckSt").textContent="저장하지 못했어요. 잠시 뒤 다시 시도해 주세요."});
+req("trip_checklist","POST","",{text:t,done:false}).then(chg).then(function(r){checks.push(r[0]);$("ckIn").value="";$("ckSt").textContent="";renderCk()}).catch(function(er){$("ckSt").textContent="저장하지 못했어요. "+why(er)});
 });
 $("ckIn").addEventListener("keydown",function(e){if(e.key==="Enter")$("ckAdd").click()});
 $("ckList").addEventListener("click",function(e){
 var a=e.target.getAttribute&&e.target.getAttribute("data-ck"),id=e.target.getAttribute&&e.target.getAttribute("data-id");
-if(!a||!/^\d+$/.test(id))return;
-var fail=function(){$("ckSt").textContent="저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.";loadCk()};
-if(a==="tog"){var v=e.target.checked;checks.forEach(function(x){if(String(x.id)===id)x.done=v});renderCk();req("trip_checklist","PATCH","?id=eq."+id,{done:v}).catch(fail)}
-else if(a==="rm"){req("trip_checklist","DELETE","?id=eq."+id).then(function(){checks=checks.filter(function(x){return String(x.id)!==id});renderCk()}).catch(fail)}
+if(!a||!id||!/^[\w-]+$/.test(id))return;
+var fail=function(er){$("ckSt").textContent="저장하지 못했어요. "+why(er);loadCk()};
+if(a==="tog"){var v=e.target.checked;checks.forEach(function(x){if(String(x.id)===id)x.done=v});renderCk();req("trip_checklist","PATCH","?id=eq."+enc(id),{done:v}).then(chg).catch(fail)}
+else if(a==="rm"){req("trip_checklist","DELETE","?id=eq."+enc(id)).then(chg).then(function(){checks=checks.filter(function(x){return String(x.id)!==id});renderCk()}).catch(fail)}
 });
 
 /* ---------- 길찾기 ---------- */
@@ -303,35 +318,48 @@ document.addEventListener("click",closePanel);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanel()});
 applyTheme(sget("tripThemeMode","auto"));
 
-/* ---------- 날씨 ---------- */
+/* ---------- 날씨 (지역 + 날짜 선택) ---------- */
+function regionByName(n){for(var i=0;i<REGIONS.length;i++)if(REGIONS[i][0]===n)return REGIONS[i];for(var j=0;j<REGIONS.length;j++)if(REGIONS[j][0]==="광주")return REGIONS[j];return REGIONS[0]}
 function wcode(c){
 if(c===0)return["☀️","맑음"];if(c<=3)return["⛅","구름 조금"];if(c===45||c===48)return["🌫️","안개"];
 if((c>=71&&c<=77)||c===85||c===86)return["❄️","눈"];if(c>=95)return["⛈️","뇌우"];
 if(c>=80)return["🌦️","소나기"];if(c>=51)return["🌧️","비"];return["⛅","구름"]}
-function outfit(min,pop,snow){
-var t=min<=-5?"아주 추워요! 두꺼운 패딩, 목도리, 장갑, 핫팩을 챙기세요.":min<=2?"많이 추워요. 두꺼운 패딩과 목도리, 장갑이 좋아요.":min<=8?"쌀쌀해요. 코트나 도톰한 겉옷에 목도리를 추천해요.":min<=14?"선선해요. 가벼운 코트나 가디건이 좋아요.":min<=20?"포근해요. 얇은 겉옷 하나면 충분해요.":"따뜻해요. 가벼운 옷차림이 좋아요.";
+function outfit(mn,mx,pop,snow){
+var t=mn<=-5?"아주 추워요! 두꺼운 패딩, 목도리, 장갑, 핫팩을 챙기세요.":mn<=2?"많이 추워요. 두꺼운 패딩과 목도리, 장갑이 좋아요.":mn<=8?"쌀쌀해요. 코트나 도톰한 겉옷에 목도리를 추천해요.":mn<=14?"선선해요. 가벼운 코트나 가디건이 좋아요.":mn<=20?"포근해요. 얇은 겉옷 하나면 충분해요.":"따뜻해요. 가벼운 옷차림이 좋아요.";
+if(mx-mn>=10)t+=" 일교차가 커서 겹쳐 입으면 좋아요.";
 if(snow)t+=" 눈길이 미끄러울 수 있으니 편한 신발을 신으세요.";else if(pop>=50)t+=" 우산도 챙기세요 ☔";
 return t}
-function showWx(j,d){
-var card=$("wxCard"),i=j.daily.time.indexOf(d);
-if(i<0){card.hidden=true;return}
+function fetchWx(r){
+if(wxCache[r[0]])return Promise.resolve(wxCache[r[0]]);
+var u="https://api.open-meteo.com/v1/forecast?latitude="+r[1]+"&longitude="+r[2]+"&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FSeoul&forecast_days=16";
+return fetch(u).then(function(x){if(!x.ok)throw new Error(x.status);return x.json()}).then(function(j){wxCache[r[0]]=j;return j})}
+function showWx(j,d,r){
+var i=j.daily.time.indexOf(d);
+if(i<0){$("wx").textContent="이 날짜의 예보가 없어요.";return}
 var c=j.daily.weather_code[i],w=wcode(c),mx=Math.round(j.daily.temperature_2m_max[i]),mn=Math.round(j.daily.temperature_2m_min[i]),pop=j.daily.precipitation_probability_max[i]||0,snow=(c>=71&&c<=77)||c===85||c===86;
-$("wx").innerHTML='<div class="big" aria-hidden="true">'+w[0]+'</div><div><b>'+esc(fmtDate(d))+' '+esc(w[1])+'</b><br>최저 '+mn+'° / 최고 '+mx+'° · 비·눈 확률 '+pop+'%<br>'+esc(outfit(mn,pop,snow))+'</div>';
-card.hidden=false}
-function loadWx(){
-var d=$("cdDate").value,card=$("wxCard");
-if(!d){card.hidden=true;return}
-var p=d.split("-"),n=new Date(),diff=Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/86400000);
-if(diff<0||diff>15){card.hidden=true;return}
-if(wxData){showWx(wxData,d);return}
-card.hidden=false;$("wx").textContent="날씨를 불러오는 중…";
-fetch(WX).then(function(r){return r.json()}).then(function(j){wxData=j;showWx(j,d)}).catch(function(){$("wx").textContent="날씨를 불러오지 못했어요."});
+$("wx").innerHTML='<div class="big" aria-hidden="true">'+w[0]+'</div><div><b>'+esc(w[1])+'</b><br>최저 '+mn+'° / 최고 '+mx+'° · 비·눈 확률 '+pop+'%<span class="tip">👕 '+esc(outfit(mn,mx,pop,snow))+'</span></div>';
 }
+function loadWx(){
+var d=$("wxDate").value,r=regionByName($("wxRegion").value),box=$("wx"),tok=++wxTok;
+$("wxTitle").textContent="🌤 "+(d?fmtDate(d):"선택한 날")+"의 날씨 · "+r[0];
+if(!d){box.textContent="날짜를 골라 주세요.";return}
+var p=d.split("-"),n=new Date(),diff=Math.round((new Date(+p[0],+p[1]-1,+p[2])-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/86400000);
+if(diff<0){box.textContent="지난 날짜는 예보를 볼 수 없어요.";return}
+if(diff>15){box.textContent="이 날은 "+diff+"일 뒤예요. 날씨 예보는 오늘부터 15일 이내만 볼 수 있어요.";return}
+box.textContent="날씨를 불러오는 중…";
+fetchWx(r).then(function(j){if(tok===wxTok)showWx(j,d,r)}).catch(function(){if(tok===wxTok)box.textContent="날씨를 불러오지 못했어요."});
+}
+var rsel=$("wxRegion");
+rsel.innerHTML=REGIONS.map(function(r){return '<option value="'+r[0]+'">'+r[0]+'</option>'}).join("");
+rsel.value=regionByName(sget("tripWxRegion","광주"))[0];
+rsel.addEventListener("change",function(){sset("tripWxRegion",rsel.value);loadWx()});
+$("wxDate").addEventListener("change",loadWx);
 
 /* ---------- 카운트다운 ---------- */
 $("cdDate").value=sget("tripTarget","2026-12-25");
 $("cdName").value=sget("tripTargetName","");
-$("cdDate").addEventListener("change",function(){sset("tripTarget",$("cdDate").value);tick();loadWx()});
+$("wxDate").value=$("cdDate").value;
+$("cdDate").addEventListener("change",function(){sset("tripTarget",$("cdDate").value);$("wxDate").value=$("cdDate").value;tick();loadWx()});
 $("cdName").addEventListener("input",function(){sset("tripTargetName",$("cdName").value.trim());tick()});
 function tick(){
 var d=$("cdDate").value,nm=$("cdName").value.trim();
