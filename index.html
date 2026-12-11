@@ -85,21 +85,30 @@ button.gold,a.gold{background:var(--gold);color:#4a3200}
 
 <section class="card">
 <h2>📅 여행 일정</h2>
+<p class="note">여기서 추가·수정·삭제한 일정은 같은 주소를 여는 모든 사람에게 보여요.</p>
 <div id="list"></div>
+<p class="note" id="st" role="status"></p>
 </section>
 </main>
 
 <script>
 (function(){
-var KEY="christmasTripItems";
-var items=[],editingId=null;
-function load(){try{var v=localStorage.getItem(KEY);if(v){items=JSON.parse(v)||[];return}}catch(e){}
-items=[
-{id:1,date:"2026-12-25",time:"09:00",title:"부산 출발",place:"부산역"},
-{id:2,date:"2026-12-25",time:"12:30",title:"광주 유스퀘어 도착, 점심",place:"광주 유스퀘어"},
-{id:3,date:"2026-12-25",time:"15:00",title:"크리스마스 데이트",place:"광주 유스퀘어 문화관"}
-]}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+var API="https://ndpzvqqbhsyftvvftdou.supabase.co/rest/v1/trip_items",PK="sb_publishable_Vdu51f637NdJSf2DlkzEVQ_8uRrtZdR";
+var items=[],editingId=null,loaded=false;
+var DEFAULTS=[
+{date:"2026-12-25",time:"09:00",title:"부산 출발",place:"부산역"},
+{date:"2026-12-25",time:"12:30",title:"광주 유스퀘어 도착, 점심",place:"광주 유스퀘어"},
+{date:"2026-12-25",time:"15:00",title:"크리스마스 데이트",place:"광주 유스퀘어 문화관"}
+];
+function status(m){var e=document.getElementById("st");if(e)e.textContent=m||""}
+function req(method,qs,body){
+var h={"apikey":PK,"Content-Type":"application/json"};
+if(method==="POST"||method==="PATCH")h["Prefer"]="return=representation";
+return fetch(API+(qs||""),{method:method,headers:h,body:body?JSON.stringify(body):undefined}).then(function(r){
+if(!r.ok)return r.text().then(function(t){throw new Error(r.status+" "+t)});
+if(r.status===204)return null;
+return r.text().then(function(t){return t?JSON.parse(t):null})})}
+function load(){return req("GET","?select=*&order=date.asc,time.asc,id.asc").then(function(rows){items=rows||[];loaded=true;status("");render()}).catch(function(){status("일정을 불러오지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.");render()})}
 function $(id){return document.getElementById(id)}
 function enc(s){return encodeURIComponent(s)}
 function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
@@ -110,7 +119,8 @@ function kakaoSearch(q){return "https://map.kakao.com/?q="+enc(q)}
 function naverSearch(q){return "https://map.naver.com/p/search/"+enc(q)}
 function render(){
 var box=$("list");
-if(!items.length){box.innerHTML='<div class="empty">아직 일정이 없어요. 위에서 추가해 보세요 🎅</div>';return}
+if(!loaded&&!items.length){box.innerHTML='<div class="empty">불러오는 중… 🎅</div>';return}
+if(!items.length){box.innerHTML='<div class="empty">아직 일정이 없어요. 위에서 추가하거나<br><button data-act="seed">기본 일정 3개 넣기</button></div>';return}
 items.sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)});
 box.innerHTML=items.map(function(it){
 var p=it.place?'<em>📍 '+esc(it.place)+'</em><br><a class="btn kakao" target="_blank" rel="noopener" href="'+kakaoSearch(it.place)+'">카카오맵</a><a class="btn naver" target="_blank" rel="noopener" href="'+naverSearch(it.place)+'">네이버지도</a>':'';
@@ -121,17 +131,23 @@ return '<div class="item"><div class="when">'+esc(fmtDate(it.date))+'<small>'+es
 $("list").addEventListener("click",function(e){
 var a=e.target.getAttribute&&e.target.getAttribute("data-act"),id=e.target.getAttribute&&e.target.getAttribute("data-id");
 if(!a)return;
-if(a==="del"){items=items.filter(function(x){return String(x.id)!==id});if(editingId===id)editingId=null;save();render()}
+if(id&&!/^\d+$/.test(id))return;
+var fail=function(){status("저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.")};
+if(a==="seed"){status("저장 중…");req("POST","",DEFAULTS).then(function(r){items=r||[];status("");render()}).catch(fail)}
+else if(a==="del"){status("삭제 중…");req("DELETE","?id=eq."+id).then(function(){items=items.filter(function(x){return String(x.id)!==id});if(editingId===id)editingId=null;status("");render()}).catch(fail)}
 else if(a==="edit"){editingId=id;render()}
 else if(a==="cancel"){editingId=null;render()}
 else if(a==="save"){var t=$("ed-title").value.trim();if(!t){$("ed-title").focus();return}
-items.forEach(function(x){if(String(x.id)===id){x.date=$("ed-date").value||x.date;x.time=$("ed-time").value||x.time;x.title=t;x.place=$("ed-place").value.trim()}});editingId=null;save();render()}
+var body={date:$("ed-date").value,time:$("ed-time").value,title:t,place:$("ed-place").value.trim()};
+if(!body.date||!body.time){status("날짜와 시간을 입력해 주세요.");return}
+status("저장 중…");req("PATCH","?id=eq."+id,body).then(function(r){items=items.map(function(x){return String(x.id)===id?(r&&r[0]?r[0]:x):x});editingId=null;status("");render()}).catch(fail)}
 });
 $("add").addEventListener("click",function(){
 var t=$("title").value.trim();
 if(!t){$("title").focus();return}
-items.push({id:Date.now(),date:$("date").value||"2026-12-25",time:$("time").value||"00:00",title:t,place:$("place").value.trim()});
-save();render();$("title").value="";$("place").value="";
+var row={date:$("date").value||"2026-12-25",time:$("time").value||"00:00",title:t,place:$("place").value.trim()};
+status("저장 중…");
+req("POST","",row).then(function(r){if(r&&r[0])items.push(r[0]);status("");render();$("title").value="";$("place").value=""}).catch(function(){status("저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.")});
 });
 $("kRoute").addEventListener("click",function(){
 var f=$("from").value.trim(),t=$("to").value.trim()||"광주 유스퀘어";
@@ -163,7 +179,8 @@ $("countMsg").textContent="12월 25일 0시까지 남은 시간이에요 🎅";
 }
 var sn=$("snow"),chars=["❄","❅","❆"];
 for(var i=0;i<24;i++){var e=document.createElement("i");e.textContent=chars[i%3];e.style.left=Math.random()*100+"%";e.style.fontSize=(10+Math.random()*14)+"px";e.style.animationDuration=(8+Math.random()*10)+"s";e.style.animationDelay=(-Math.random()*15)+"s";sn.appendChild(e)}
-load();render();tick();setInterval(tick,1000);
+render();load();tick();setInterval(tick,1000);
+setInterval(function(){if(editingId===null&&!document.hidden)load()},20000);
 })();
 </script>
 </body>
