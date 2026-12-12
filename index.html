@@ -54,7 +54,69 @@ button.gold,a.gold{background:var(--accent);color:var(--accent-ink)}
 .empty{text-align:center;color:var(--note);padding:14px}
 .acts{display:flex;flex-direction:column}
 .acts button{margin:0 0 6px 0}
-.topbar{position:relative;display:flex;justify-content:flex-end;height:46px;margin-bottom:6px}
+.topbar{position:relative;display:flex;justify-content:space-between;height:46px;margin-bottom:6px}
+.menuBtn{position:relative;z-index:6;width:46px;height:46px;border-radius:50%;padding:0;margin:0;font-size:22px;line-height:1;background:var(--card);color:var(--primary);border:3px solid var(--accent);box-shadow:0 4px 10px #0003}
+.drawer{position:absolute;top:54px;left:0;z-index:6;background:var(--card);border:3px solid var(--accent);border-radius:14px;padding:10px;box-shadow:0 6px 16px #0004;min-width:200px}
+.drawer[hidden]{display:none}
+.drawer a{display:block;padding:10px 12px;margin:0 0 4px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;border:2px solid transparent}
+.drawer a:hover{border-color:var(--line)}
+.drawer a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.drawer hr{border:0;border-top:2px dashed var(--dash);margin:6px 0}
+[data-view]{display:none}
+[data-view].on{display:block}
+[data-view][hidden]{display:none!important}
+.treeBanner{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#c0392b,#14532d);color:#fff;text-decoration:none;border:3px solid var(--accent);box-shadow:0 6px 16px #0003}
+.treeBanner .tb-ico{font-size:2rem;line-height:1;flex:none}
+.treeBanner b{display:block;font-size:1.05rem}
+.treeBanner small{display:block;opacity:.92;font-size:.78rem;margin-top:2px;line-height:1.4}
+.treeBanner .tb-go{margin-left:auto;font-size:1.4rem;flex:none}
+.treeHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.treeHead h2{margin:0}
+.treeHead a.btn{margin:0}
+.treeState{text-align:center;font-weight:800;color:var(--primary);margin:6px 0 10px;line-height:1.5}
+.treeStage{background:radial-gradient(ellipse at 50% 30%,#1c2f55,#0a1224 75%);border-radius:14px;padding:12px 8px 6px;border:2px solid var(--line)}
+.treeWrap{position:relative;width:100%;max-width:360px;margin:0 auto;aspect-ratio:300/380;touch-action:manipulation;cursor:crosshair;-webkit-tap-highlight-color:transparent}
+.treeWrap>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.treeWrap .t{fill:#1b3d29;stroke:#0e2418;stroke-width:5;stroke-linejoin:round;transition:fill 1s}
+.treeWrap .trunk{fill:#6b4a33}
+.treeWrap .snowg{fill:#e8eef7;opacity:.9}
+.treeWrap .gl{fill:none;stroke:#3b5a45;stroke-width:2;stroke-linecap:round;transition:stroke 1s}
+.treeWrap .bulb{fill:#6f7f74;transition:fill 1s}
+.treeWrap .star{fill:#b9ab7a;stroke:#8d7f4e;stroke-width:2;stroke-linejoin:round;transition:fill 1s}
+.treeWrap .halo{fill:url(#hg);opacity:0;transition:opacity 1.2s}
+.treeStage.lit .t{fill:#1f7a45}
+.treeStage.lit .gl{stroke:#ffe9a0}
+.treeStage.lit .bulb{fill:var(--c);animation:tw 1.6s ease-in-out infinite;filter:drop-shadow(0 0 4px var(--c))}
+.treeStage.lit .star{fill:#ffd93b;stroke:#e5a800;filter:drop-shadow(0 0 8px #ffd93b);animation:starpulse 2.4s ease-in-out infinite}
+.treeStage.lit .halo{opacity:1}
+@keyframes tw{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes starpulse{0%,100%{opacity:.85}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.treeStage.lit .bulb,.treeStage.lit .star{animation:none}}
+.orns{position:absolute;inset:0}
+.orn{position:absolute;width:13%;aspect-ratio:1;padding:0;margin:0;border:0;background:none;border-radius:50%;transform:translate(-50%,-50%);cursor:pointer;z-index:2}
+.orn svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px #0006)}
+.treeStage.lit .orn svg{filter:drop-shadow(0 0 5px #ffe9a0)}
+.orn.ghost{opacity:.65;pointer-events:none;outline:2px dashed #fff;outline-offset:2px}
+.orn.mine::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--primary)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px;margin-top:8px}
+.pk{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:6px 2px;background:#fff;color:var(--ink);border:2px solid var(--line);font-size:.72rem}
+.pk svg{width:40px;height:40px;display:block}
+.pk[aria-pressed="true"]{border-color:var(--btn);background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 2px var(--btn)}
+.tm{display:flex;gap:10px;align-items:flex-start;border-bottom:2px dashed var(--dash);padding:8px 0}
+.tm:last-child{border:0}
+.tm .tmi{width:34px;height:34px;flex:none}
+.tm .tmi svg{width:100%;height:100%;display:block}
+.tm div{min-width:0;word-break:break-all;line-height:1.5}
+.tm small{color:var(--note)}
+.tmList{max-height:360px;overflow:auto}
+dialog.dlg.form{text-align:left}
+dialog.dlg.form .dq{justify-content:center}
+.orPrev{display:flex;justify-content:center}
+.orPrev svg{width:64px;height:64px;display:block}
+.homeBtn{display:inline-block}
+.more{display:block;width:100%;margin:8px 0 0;background:#fff;color:var(--btn);border:2px solid var(--line)}
+.addToggle{display:block;width:100%;margin:0 0 14px;padding:12px;font-size:1rem;background:var(--card);color:var(--btn);border:3px dashed var(--accent)}
+.addToggle:not(.on){display:none}
 .gear{position:relative;z-index:6;width:46px;height:46px;border-radius:50%;padding:0;margin:0;font-size:22px;background:var(--card);border:3px solid var(--accent);box-shadow:0 4px 10px #0003}
 .panel{position:absolute;top:54px;right:0;z-index:6;background:var(--card);border:3px solid var(--accent);border-radius:14px;padding:12px;box-shadow:0 6px 16px #0004;min-width:190px}
 .panel[hidden]{display:none}
@@ -68,6 +130,15 @@ button.gold,a.gold{background:var(--accent);color:var(--accent-ink)}
 <div class="snow" id="snow" aria-hidden="true"></div>
 <main>
 <div class="topbar">
+<button class="menuBtn" id="menuBtn" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="drawer">☰</button>
+<nav class="drawer" id="drawer" aria-label="화면 이동" hidden>
+<a href="#home" data-go="home">🏠 홈</a>
+<a href="#route" data-go="route">🚗 길찾기</a>
+<a href="#pack" data-go="pack">🎒 준비물</a>
+<a href="#tree" data-go="tree">🎄 트리 꾸미기</a>
+<hr>
+<a href="../sangmu-map/?from=guide">🐾 두더지 길찾기 지도</a>
+</nav>
 <button class="gear" id="gear" type="button" aria-label="설정" aria-expanded="false" aria-haspopup="true">⚙️</button>
 <div class="panel" id="panel" role="group" aria-label="테마 설정" hidden>
 <b>🎨 테마</b>
@@ -81,18 +152,18 @@ button.gold,a.gold{background:var(--accent);color:var(--accent-ink)}
 <!-- ★ 아래 h1 한 줄을, 기존 index.html의 <h1>...</h1> 줄(두더지·햄찌 이미지 포함)로 통째로 바꿔 주세요 -->
 <h1>
 <svg class="ico" viewBox="0 0 64 64" role="img" aria-label="귀여운 두더지">
-<ellipse cx="32" cy="58" rx="22" ry="4" fill="#0003"/>
-<circle cx="13" cy="22" r="6" fill="#6b5448"/><circle cx="51" cy="22" r="6" fill="#6b5448"/>
-<circle cx="13" cy="22" r="3" fill="#e8a5a5"/><circle cx="51" cy="22" r="3" fill="#e8a5a5"/>
-<ellipse cx="32" cy="36" rx="25" ry="22" fill="#7d6354"/>
-<ellipse cx="32" cy="43" rx="15" ry="11" fill="#a58a78"/>
-<circle cx="12" cy="42" r="4.5" fill="#f19a9a" opacity=".75"/><circle cx="52" cy="42" r="4.5" fill="#f19a9a" opacity=".75"/>
-<circle cx="22" cy="31" r="3.2" fill="#1d1512"/><circle cx="42" cy="31" r="3.2" fill="#1d1512"/>
-<circle cx="23" cy="30" r="1.1" fill="#fff"/><circle cx="43" cy="30" r="1.1" fill="#fff"/>
-<ellipse cx="32" cy="40" rx="7" ry="5" fill="#f28ca7"/>
-<ellipse cx="30" cy="38.5" rx="2" ry="1.2" fill="#fff" opacity=".7"/>
-<path d="M27 48q5 4 10 0" stroke="#4a2f25" stroke-width="2" fill="none" stroke-linecap="round"/>
-<g fill="#f6d9b8" stroke="#c99a6b" stroke-width="1"><ellipse cx="14" cy="55" rx="6" ry="3.5"/><ellipse cx="50" cy="55" rx="6" ry="3.5"/></g>
+<ellipse cx="32" cy="60" rx="22" ry="3.5" fill="#0003"/>
+<ellipse cx="32" cy="38" rx="25" ry="21" fill="#6a5a52"/>
+<ellipse cx="32" cy="46" rx="17" ry="11" fill="#8a766b"/>
+<circle cx="12" cy="43" r="4.5" fill="#f19a9a" opacity=".6"/><circle cx="52" cy="43" r="4.5" fill="#f19a9a" opacity=".6"/>
+<circle cx="21" cy="31" r="2.7" fill="#1d1512"/><circle cx="43" cy="31" r="2.7" fill="#1d1512"/>
+<circle cx="22" cy="30" r="0.9" fill="#fff"/><circle cx="44" cy="30" r="0.9" fill="#fff"/>
+<path d="M23 38Q32 31 41 38Q39 51 32 54Q25 51 23 38Z" fill="#f7b6c6"/>
+<ellipse cx="32" cy="52.5" rx="3.6" ry="2.7" fill="#e8789a"/>
+<ellipse cx="29.5" cy="38.5" rx="2.2" ry="1.3" fill="#fff" opacity=".6"/>
+<path d="M26 56q6 3 12 0" stroke="#4a2f25" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<g fill="#f7c9d3" stroke="#d98aa0" stroke-width="1"><ellipse cx="12" cy="56" rx="7.5" ry="4.6"/><ellipse cx="52" cy="56" rx="7.5" ry="4.6"/></g>
+<path d="M6 59l-1.5 3M10.5 60.5v3.2M15 59.5l1.5 3M49 59.5l-1.5 3M53.5 60.5v3.2M58 59l1.5 3" stroke="#f3e9d8" stroke-width="1.8" stroke-linecap="round"/>
 </svg>
 <span>두더지와 햄찌의 여행가이드</span>
 <svg class="ico" viewBox="0 0 64 64" role="img" aria-label="귀여운 햄스터">
@@ -134,14 +205,22 @@ dialog.dlg::backdrop{background:#0006}
 .dq svg{width:56px;height:56px;flex:none}
 </style>
 
-<section class="card">
+<div data-view="home" id="treeBannerBox" hidden>
+<a class="treeBanner" href="#tree" id="treeBanner">
+<span class="tb-ico" aria-hidden="true">🎄</span>
+<span><b>트리 꾸미기 바로가기</b><small>12월 25일 0시에 불이 켜져요. 장식을 달고 한마디를 남겨 보세요!</small></span>
+<span class="tb-go" aria-hidden="true">➜</span>
+</a>
+</div>
+
+<section class="card" data-view="home">
 <h2 id="countTitle">⏰ 카운트다운</h2>
 <div class="count" id="count"></div>
 <p class="note" id="countMsg" style="text-align:center"></p>
 <div class="row"><div><label for="cdDate">목표 날짜</label><input type="date" id="cdDate"></div><div><label for="cdName">이름 (선택)</label><input id="cdName" maxlength="20" placeholder="예: 여행 출발"></div></div>
 </section>
 
-<section class="card" id="wxCard">
+<section class="card" id="wxCard" data-view="home">
 <h2 id="wxTitle">🌤 날씨</h2>
 <div class="row">
 <div><label for="wxRegion">지역</label><select id="wxRegion"></select></div>
@@ -150,19 +229,17 @@ dialog.dlg::backdrop{background:#0006}
 <div id="wx" class="wx" aria-live="polite"></div>
 </section>
 
-<section class="card">
-<h2>🚗 출발지 ➜ 도착지 길찾기</h2>
-<label for="from">현재 주소지 (출발)</label>
-<input id="from" placeholder="예: 부산역, 부산 해운대구 ...">
-<label for="to">도착지</label>
-<input id="to" value="광주 유스퀘어">
-<button class="kakao" id="kRoute">카카오맵 길찾기</button>
-<button class="naver" id="nRoute">네이버지도 길찾기</button>
-<button class="mole" id="mRoute">🐾 내 위치에서 두더지 길찾기</button>
-<p class="note">정확한 소요 시간은 각 지도 어플의 도착 예정시간을 참조하라둡!</p>
+<section class="card" data-view="home">
+<h2>📅 여행 일정</h2>
+<p class="note">여기서 추가·수정·삭제한 일정은 같은 주소를 여는 모든 사람에게 보여요.</p>
+<div class="dayroute" id="dayRoute"></div>
+<div id="list"></div>
+<p class="note" id="st" role="status"></p>
 </section>
 
-<section class="card">
+<button type="button" class="addToggle" id="addToggle" data-view="home" aria-expanded="false" aria-controls="addCard">＋ 일정 추가하기</button>
+
+<section class="card" id="addCard" data-view="home" hidden>
 <h2>🎁 일정 추가</h2>
 <div class="row">
 <div><label for="date">날짜</label><input type="date" id="date" value="2026-12-25"></div>
@@ -177,21 +254,236 @@ dialog.dlg::backdrop{background:#0006}
 <button id="add">＋ 일정 추가</button>
 </section>
 
-<section class="card">
-<h2>📅 여행 일정</h2>
-<p class="note">여기서 추가·수정·삭제한 일정은 같은 주소를 여는 모든 사람에게 보여요.</p>
-<div class="dayroute" id="dayRoute"></div>
-<div id="list"></div>
-<p class="note" id="st" role="status"></p>
+<section class="card" data-view="route">
+<h2>🚗 출발지 ➜ 도착지 길찾기</h2>
+<label for="from">현재 주소지 (출발)</label>
+<input id="from" placeholder="예: 부산역, 부산 해운대구 ...">
+<label for="to">도착지</label>
+<input id="to" value="광주 유스퀘어">
+<button class="kakao" id="kRoute">카카오맵 길찾기</button>
+<button class="naver" id="nRoute">네이버지도 길찾기</button>
+<button class="mole" id="mRoute">🐾 내 위치에서 두더지 길찾기</button>
+<p class="note">정확한 소요 시간은 각 지도 어플의 도착 예정시간을 참조하라둡!</p>
 </section>
 
-<section class="card">
+<section class="card" data-view="pack">
 <h2>🎒 준비물 체크리스트</h2>
 <div class="addrow"><input id="ckIn" maxlength="40" placeholder="예: 선물, 충전기, 예약 확인" aria-label="준비물"><button id="ckAdd">추가</button></div>
 <div id="ckList"></div>
 <p class="note" id="ckSt" role="status"></p>
 </section>
+
+<section class="card" data-view="tree">
+<div class="treeHead">
+<h2>🎄 크리스마스 트리 꾸미기</h2>
+<a class="btn gold homeBtn" href="#home">← 홈으로</a>
+</div>
+<p class="treeState" id="treeState"></p>
+<div class="treeStage" id="treeStage">
+<div class="treeWrap" id="treeWrap">
+<svg viewBox="0 0 300 380" aria-hidden="true">
+<defs><radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".42"/><stop offset=".6" stop-color="#ffe9a0" stop-opacity=".14"/><stop offset="1" stop-color="#ffe9a0" stop-opacity="0"/></radialGradient></defs>
+<circle class="halo" cx="150" cy="195" r="190"/>
+<ellipse cx="150" cy="364" rx="110" ry="12" fill="#dfe8f4" opacity=".85"/>
+<rect class="trunk" x="128" y="316" width="44" height="46" rx="4"/>
+<polygon class="t" points="150,150 45,318 255,318"/>
+<polygon class="t" points="150,92 78,212 222,212"/>
+<polygon class="t" points="150,48 105,128 195,128"/>
+<path class="gl" d="M118 112 Q150 128 182 112"/>
+<path class="gl" d="M96 182 Q150 204 204 182"/>
+<path class="gl" d="M78 272 Q150 300 222 272"/>
+<g id="bulbs"></g>
+<polygon class="star" points="150,14 154.7,27.5 169,27.8 157.6,36.5 161.8,50.2 150,42 138.2,50.2 142.4,36.5 131,27.8 145.3,27.5"/>
+</svg>
+<div class="orns" id="treeOrns"></div>
+</div>
+</div>
+<p class="note">① 아래에서 달고 싶은 장식을 고르고 ② 트리의 마음에 드는 곳을 눌러 ③ 한마디를 남겨요. 달린 장식을 누르면 남긴 말을 볼 수 있어요. 내가 단 장식은 작은 흰 점이 보이고, 직접 뗄 수 있어요.</p>
+<div class="pal" id="pal" role="group" aria-label="장식 고르기"></div>
+<p class="note" id="treeSt" role="status"></p>
+</section>
+
+<section class="card" data-view="tree">
+<h2>💬 남긴 한마디 <small id="treeCnt" style="color:var(--note);font-weight:700"></small></h2>
+<div class="tmList" id="tmList"></div>
+</section>
 </main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="o-hamster" viewBox="0 0 64 64">
+<circle cx="14" cy="16" r="8" fill="#e3a266"/><circle cx="50" cy="16" r="8" fill="#e3a266"/>
+<circle cx="14" cy="16" r="4" fill="#f6b9b9"/><circle cx="50" cy="16" r="4" fill="#f6b9b9"/>
+<ellipse cx="32" cy="37" rx="25" ry="22" fill="#f3c58f"/>
+<path d="M18 22q14-9 28 0q-4 8-14 8t-14-8z" fill="#e3a266"/>
+<ellipse cx="32" cy="46" rx="14" ry="10" fill="#fff4e0"/>
+<circle cx="11" cy="43" r="5.5" fill="#f6a5a5" opacity=".75"/><circle cx="53" cy="43" r="5.5" fill="#f6a5a5" opacity=".75"/>
+<circle cx="23" cy="34" r="3.4" fill="#222"/><circle cx="41" cy="34" r="3.4" fill="#222"/>
+<circle cx="24.2" cy="32.8" r="1.2" fill="#fff"/><circle cx="42.2" cy="32.8" r="1.2" fill="#fff"/>
+<ellipse cx="32" cy="41" rx="2.8" ry="2" fill="#d9788f"/>
+<path d="M32 43v2M27 46q5 4 10 0" stroke="#7a4a1e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="o-mole" viewBox="0 0 64 64">
+<ellipse cx="32" cy="38" rx="25" ry="21" fill="#6a5a52"/>
+<ellipse cx="32" cy="46" rx="17" ry="11" fill="#8a766b"/>
+<circle cx="12" cy="43" r="4.5" fill="#f19a9a" opacity=".6"/><circle cx="52" cy="43" r="4.5" fill="#f19a9a" opacity=".6"/>
+<circle cx="21" cy="31" r="2.7" fill="#1d1512"/><circle cx="43" cy="31" r="2.7" fill="#1d1512"/>
+<circle cx="22" cy="30" r="0.9" fill="#fff"/><circle cx="44" cy="30" r="0.9" fill="#fff"/>
+<path d="M23 38Q32 31 41 38Q39 51 32 54Q25 51 23 38Z" fill="#f7b6c6"/>
+<ellipse cx="32" cy="52.5" rx="3.6" ry="2.7" fill="#e8789a"/>
+<ellipse cx="29.5" cy="38.5" rx="2.2" ry="1.3" fill="#fff" opacity=".6"/>
+<path d="M26 56q6 3 12 0" stroke="#4a2f25" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<g fill="#f7c9d3" stroke="#d98aa0" stroke-width="1"><ellipse cx="12" cy="56" rx="7.5" ry="4.6"/><ellipse cx="52" cy="56" rx="7.5" ry="4.6"/></g>
+<path d="M6 59l-1.5 3M10.5 60.5v3.2M15 59.5l1.5 3M49 59.5l-1.5 3M53.5 60.5v3.2M58 59l1.5 3" stroke="#f3e9d8" stroke-width="1.8" stroke-linecap="round"/>
+</symbol>
+<symbol id="o-quokka" viewBox="0 0 64 64">
+<circle cx="14" cy="20" r="6.5" fill="#b98b63"/><circle cx="50" cy="20" r="6.5" fill="#b98b63"/>
+<circle cx="14" cy="20" r="3.2" fill="#e4b9a0"/><circle cx="50" cy="20" r="3.2" fill="#e4b9a0"/>
+<ellipse cx="32" cy="37" rx="24" ry="21" fill="#b98b63"/>
+<ellipse cx="32" cy="44" rx="14" ry="10" fill="#e4c4a2"/>
+<circle cx="14" cy="43" r="4.5" fill="#f2a1a1" opacity=".7"/><circle cx="50" cy="43" r="4.5" fill="#f2a1a1" opacity=".7"/>
+<circle cx="23" cy="33" r="3.2" fill="#222"/><circle cx="41" cy="33" r="3.2" fill="#222"/>
+<circle cx="24" cy="32" r="1.1" fill="#fff"/><circle cx="42" cy="32" r="1.1" fill="#fff"/>
+<ellipse cx="32" cy="40" rx="3.6" ry="2.6" fill="#3a2a22"/>
+<path d="M23 45q9 11 18 0" stroke="#4a2f25" stroke-width="2" fill="#fff" stroke-linecap="round" stroke-linejoin="round"/>
+</symbol>
+<symbol id="o-capybara" viewBox="0 0 64 64">
+<circle cx="16" cy="22" r="5" fill="#8a5a38"/><circle cx="48" cy="22" r="5" fill="#8a5a38"/>
+<ellipse cx="32" cy="38" rx="25" ry="20" fill="#a8744a"/>
+<rect x="17" y="38" width="30" height="17" rx="8.5" fill="#c08a5c"/>
+<ellipse cx="26" cy="43" rx="2" ry="2.6" fill="#4a2f25"/><ellipse cx="38" cy="43" rx="2" ry="2.6" fill="#4a2f25"/>
+<circle cx="21" cy="32" r="3" fill="#222"/><circle cx="43" cy="32" r="3" fill="#222"/>
+<circle cx="22" cy="31" r="1" fill="#fff"/><circle cx="44" cy="31" r="1" fill="#fff"/>
+<path d="M27 50q5 3.5 10 0" stroke="#4a2f25" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<circle cx="32" cy="17" r="6" fill="#f6a623"/><path d="M32 11q3-3 6-2" stroke="#3f8a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="o-guineapig" viewBox="0 0 64 64">
+<ellipse cx="13" cy="25" rx="7" ry="5" fill="#e7b7a3" transform="rotate(-25 13 25)"/><ellipse cx="51" cy="25" rx="7" ry="5" fill="#e7b7a3" transform="rotate(25 51 25)"/>
+<ellipse cx="32" cy="38" rx="24" ry="21" fill="#fff3df"/>
+<ellipse cx="19" cy="29" rx="11" ry="9" fill="#e39a4a"/><ellipse cx="46" cy="27" rx="8" ry="7" fill="#6a4631"/>
+<ellipse cx="32" cy="46" rx="12" ry="8" fill="#fff8ec"/>
+<circle cx="13" cy="42" r="4" fill="#f6a5a5" opacity=".7"/><circle cx="51" cy="42" r="4" fill="#f6a5a5" opacity=".7"/>
+<circle cx="24" cy="36" r="3" fill="#222"/><circle cx="40" cy="36" r="3" fill="#222"/>
+<circle cx="25" cy="35" r="1" fill="#fff"/><circle cx="41" cy="35" r="1" fill="#fff"/>
+<ellipse cx="32" cy="42" rx="2.8" ry="2" fill="#e58aa0"/>
+<path d="M32 44v2M27.5 47q4.5 3.5 9 0" stroke="#7a4a1e" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="o-dog" viewBox="0 0 64 64">
+<g fill="#fff" stroke="#d9e0e8" stroke-width="1.5">
+<circle cx="9" cy="41" r="7"/><circle cx="55" cy="41" r="7"/><circle cx="13" cy="51" r="6.5"/><circle cx="51" cy="51" r="6.5"/><circle cx="22" cy="57" r="6"/><circle cx="42" cy="57" r="6"/><circle cx="32" cy="58.5" r="5.5"/>
+<ellipse cx="32" cy="19" rx="15" ry="7"/>
+</g>
+<polygon points="13,27 14,6 30,18" fill="#fff" stroke="#d9e0e8" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="51,27 50,6 34,18" fill="#fff" stroke="#d9e0e8" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="17,22 18,11 25,18" fill="#f4cdd2"/><polygon points="47,22 46,11 39,18" fill="#f4cdd2"/>
+<ellipse cx="32" cy="38" rx="23" ry="19.5" fill="#fff"/>
+<ellipse cx="32" cy="46" rx="10" ry="7" fill="#fff4e4"/>
+<circle cx="15" cy="45" r="3.4" fill="#f6c3cb" opacity=".6"/><circle cx="49" cy="45" r="3.4" fill="#f6c3cb" opacity=".6"/>
+<circle cx="23" cy="35" r="4.2" fill="#1b1b22"/><circle cx="41" cy="35" r="4.2" fill="#1b1b22"/>
+<circle cx="24.4" cy="33.6" r="1.5" fill="#fff"/><circle cx="42.4" cy="33.6" r="1.5" fill="#fff"/>
+<circle cx="22" cy="37.2" r="0.8" fill="#fff" opacity=".8"/><circle cx="40" cy="37.2" r="0.8" fill="#fff" opacity=".8"/>
+<ellipse cx="32" cy="42" rx="4.4" ry="3.2" fill="#4a3d3b"/>
+<ellipse cx="30.8" cy="41" rx="1.5" ry="0.8" fill="#fff" opacity=".55"/>
+<path d="M32 45v2.2M27.5 48q4.5 3.8 9 0" stroke="#7a6a66" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="o-cat" viewBox="0 0 64 64">
+<polygon points="10,30 13,6 29,20" fill="#9aa3ad"/><polygon points="54,30 51,6 35,20" fill="#9aa3ad"/>
+<polygon points="15,25 16,13 24,20" fill="#f3b3c2"/><polygon points="49,25 48,13 40,20" fill="#f3b3c2"/>
+<ellipse cx="32" cy="38" rx="23" ry="19" fill="#9aa3ad"/>
+<path d="M32 21v6M26 22l1 5M38 22l-1 5" stroke="#7d8791" stroke-width="2" stroke-linecap="round"/>
+<circle cx="14" cy="42" r="4" fill="#f6a5a5" opacity=".6"/><circle cx="50" cy="42" r="4" fill="#f6a5a5" opacity=".6"/>
+<circle cx="23" cy="35" r="3.4" fill="#222"/><circle cx="41" cy="35" r="3.4" fill="#222"/>
+<circle cx="24.2" cy="33.8" r="1.2" fill="#fff"/><circle cx="42.2" cy="33.8" r="1.2" fill="#fff"/>
+<polygon points="29.5,40 34.5,40 32,43" fill="#f08aa0"/>
+<path d="M32 43q-3 4-6 1.5M32 43q3 4 6 1.5" stroke="#4a4a4a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path d="M6 41l11 2M6 47l11-2M58 41l-11 2M58 47l-11-2" stroke="#e8edf2" stroke-width="1.4" stroke-linecap="round"/>
+</symbol>
+<symbol id="o-star" viewBox="0 0 64 64">
+<polygon points="32,6 39.1,24.3 58.6,25.4 43.4,37.7 48.5,56.7 32,46 15.5,56.7 20.6,37.7 5.4,25.4 24.9,24.3" fill="#ffd93b" stroke="#e5a800" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="27" cy="33" r="1.9" fill="#4a3200"/><circle cx="37" cy="33" r="1.9" fill="#4a3200"/>
+<path d="M28 38q4 4 8 0" stroke="#4a3200" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="o-heart" viewBox="0 0 64 64">
+<path d="M32 57C8 39 6 19 20 14C27 12 31 17 32 21C33 17 37 12 44 14C58 19 56 39 32 57Z" fill="#ff5c7a" stroke="#d63a5a" stroke-width="2.5" stroke-linejoin="round"/>
+<ellipse cx="21" cy="24" rx="5" ry="3" fill="#fff" opacity=".55" transform="rotate(-35 21 24)"/>
+</symbol>
+<symbol id="o-gift" viewBox="0 0 64 64">
+<rect x="10" y="28" width="44" height="29" rx="3" fill="#e34a4a"/>
+<rect x="7" y="21" width="50" height="10" rx="3" fill="#f06a6a"/>
+<rect x="28" y="21" width="8" height="36" fill="#ffd93b"/>
+<ellipse cx="24" cy="15" rx="9" ry="5" fill="#ffd93b" stroke="#e5a800" stroke-width="1.5" transform="rotate(-22 24 15)"/>
+<ellipse cx="40" cy="15" rx="9" ry="5" fill="#ffd93b" stroke="#e5a800" stroke-width="1.5" transform="rotate(22 40 15)"/>
+<circle cx="32" cy="18" r="3.5" fill="#ffd93b" stroke="#e5a800" stroke-width="1.5"/>
+</symbol>
+<symbol id="o-stocking" viewBox="0 0 64 64">
+<path d="M22 9H42V36Q42 40 46 42L54 46Q60 50 56 56Q52 60 46 58L28 52Q22 50 22 44Z" fill="#e34a4a" stroke="#b52b2b" stroke-width="2" stroke-linejoin="round"/>
+<rect x="18" y="5" width="28" height="11" rx="5" fill="#fff" stroke="#e0e6ee" stroke-width="1.5"/>
+<path d="M50 52q4 0 5 4q-3 3-7 1z" fill="#fff"/>
+<circle cx="32" cy="28" r="2.4" fill="#fff"/><circle cx="35" cy="38" r="2.4" fill="#fff"/>
+</symbol>
+<symbol id="o-santa" viewBox="0 0 64 64">
+<path d="M13 38Q13 62 32 62Q51 62 51 38Q42 46 32 46Q22 46 13 38Z" fill="#fff" stroke="#e0e6ee" stroke-width="1.5" stroke-linejoin="round"/>
+<ellipse cx="32" cy="38" rx="18" ry="15" fill="#ffd9bd"/>
+<circle cx="26" cy="38" r="2.4" fill="#222"/><circle cx="38" cy="38" r="2.4" fill="#222"/>
+<circle cx="22" cy="43" r="3" fill="#f6a5a5" opacity=".6"/><circle cx="42" cy="43" r="3" fill="#f6a5a5" opacity=".6"/>
+<circle cx="32" cy="42" r="3.6" fill="#f08a8a"/>
+<path d="M21 47Q32 41 43 47Q38 52 32 48Q26 52 21 47Z" fill="#fff" stroke="#e0e6ee" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M13 30Q15 9 36 7Q41 5 44 9Q50 18 51 30Z" fill="#d62f2f"/>
+<rect x="10" y="27" width="44" height="9" rx="4.5" fill="#fff" stroke="#e0e6ee" stroke-width="1.2"/>
+<circle cx="45" cy="8" r="5.5" fill="#fff" stroke="#e0e6ee" stroke-width="1.2"/>
+</symbol>
+<symbol id="o-rudolph" viewBox="0 0 64 64">
+<path d="M22 28Q14 18 16 7M17 15L9 11" stroke="#7a4a22" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M42 28Q50 18 48 7M47 15L55 11" stroke="#7a4a22" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="13" cy="32" rx="7" ry="4.5" fill="#a8683a" transform="rotate(-30 13 32)"/><ellipse cx="51" cy="32" rx="7" ry="4.5" fill="#a8683a" transform="rotate(30 51 32)"/>
+<ellipse cx="32" cy="40" rx="19" ry="17" fill="#a8683a"/>
+<ellipse cx="32" cy="48" rx="11" ry="8" fill="#d9a06b"/>
+<circle cx="24" cy="37" r="2.9" fill="#222"/><circle cx="40" cy="37" r="2.9" fill="#222"/>
+<circle cx="25" cy="36" r="1" fill="#fff"/><circle cx="41" cy="36" r="1" fill="#fff"/>
+<circle cx="32" cy="46" r="5.6" fill="#ff3b3b"/><circle cx="30" cy="44" r="1.6" fill="#fff" opacity=".7"/>
+<path d="M26 54q6 4 12 0" stroke="#4a2f25" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="o-candy" viewBox="0 0 64 64">
+<path d="M40 58V22Q40 8 27 8Q14 8 14 21" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M40 58V22Q40 8 27 8Q14 8 14 21" stroke="#e34a4a" stroke-width="10" fill="none" stroke-dasharray="6 6"/>
+<circle cx="40" cy="30" r="3" fill="#2f9e5a"/><circle cx="35" cy="34" r="3" fill="#2f9e5a"/>
+</symbol>
+<symbol id="o-bell" viewBox="0 0 64 64">
+<path d="M32 10Q16 14 16 36L12 48H52L48 36Q48 14 32 10Z" fill="#ffd93b" stroke="#e5a800" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="32" cy="52" r="5" fill="#e5a800"/>
+<path d="M32 13L21 6L21 19Z M32 13L43 6L43 19Z" fill="#e34a4a"/><circle cx="32" cy="13" r="3" fill="#c0392b"/>
+<path d="M24 28q-2 8 0 14" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>
+</symbol>
+<symbol id="o-snowman" viewBox="0 0 64 64">
+<circle cx="32" cy="46" r="15" fill="#fff" stroke="#cfd8e3" stroke-width="1.5"/>
+<circle cx="32" cy="24" r="11.5" fill="#fff" stroke="#cfd8e3" stroke-width="1.5"/>
+<path d="M19 46L7 39M45 46L57 39" stroke="#7a4a22" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="21" y="6" width="22" height="9" fill="#333"/><rect x="17" y="14" width="30" height="3.5" rx="1.5" fill="#333"/>
+<circle cx="28" cy="23" r="1.7" fill="#222"/><circle cx="36" cy="23" r="1.7" fill="#222"/>
+<polygon points="32,25 43,27.5 32,29.5" fill="#ff9a3b"/>
+<rect x="20" y="33" width="24" height="5.5" rx="2.5" fill="#e34a4a"/>
+<circle cx="32" cy="44" r="1.9" fill="#333"/><circle cx="32" cy="50" r="1.9" fill="#333"/><circle cx="32" cy="56" r="1.9" fill="#333"/>
+</symbol>
+</defs>
+</svg>
+
+<dialog id="orDlg" class="dlg form" aria-label="장식 달기">
+<div class="dq" style="margin-bottom:6px"><span id="orDlgT">장식 달기</span></div>
+<div class="orPrev" id="orPrev"></div>
+<label for="orName">닉네임 (선택)</label>
+<input id="orName" maxlength="10" placeholder="예: 두더지">
+<label for="orMsg">한마디 (선택)</label>
+<input id="orMsg" maxlength="60" placeholder="예: 메리 크리스마스!">
+<p class="note" id="orErr" role="status"></p>
+<button id="orSave" type="button">트리에 달기</button>
+<button class="gold" id="orCancel" type="button">취소</button>
+</dialog>
+
+<dialog id="ovDlg" class="dlg" aria-label="장식 보기">
+<div id="ovBody"></div>
+<button class="red" id="ovDel" type="button" hidden>떼기 (삭제)</button>
+<button class="gold" id="ovClose" type="button">닫기</button>
+</dialog>
 
 <dialog id="dlg" class="dlg" aria-label="삭제 확인">
 <div class="dq">
@@ -220,7 +512,7 @@ dialog.dlg::backdrop{background:#0006}
 (function(){
 var BASE="https://ndpzvqqbhsyftvvftdou.supabase.co/rest/v1/",PK="sb_publishable_Vdu51f637NdJSf2DlkzEVQ_8uRrtZdR";
 var REGIONS=[["서울",37.57,126.98],["인천",37.46,126.71],["수원",37.26,127.03],["춘천",37.88,127.73],["강릉",37.75,128.88],["대전",36.35,127.38],["청주",36.64,127.49],["전주",35.82,127.15],["광주",35.16,126.88],["목포",34.81,126.39],["여수",34.76,127.66],["대구",35.87,128.6],["포항",36.02,129.37],["울산",35.54,129.31],["부산",35.18,129.08],["창원",35.23,128.68],["제주",33.5,126.53]];
-var items=[],checks=[],editingId=null,loaded=false,delId=null,wxCache={},wxTok=0;
+var showAll=false,items=[],checks=[],editingId=null,loaded=false,delId=null,wxCache={},wxTok=0;
 var DEFAULTS=[
 {date:"2026-12-25",time:"09:00",title:"부산 출발",place:"부산역"},
 {date:"2026-12-25",time:"12:30",title:"광주 유스퀘어 도착, 점심",place:"광주 유스퀘어"},
@@ -265,12 +557,16 @@ items.sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)});
 /* 날짜별로 '다녀오지 않은' 일정의 장소를 시간순으로 이어서 경로 버튼 만들기 */
 var byDay={};items.forEach(function(it){if(it.place&&!it.done){(byDay[it.date]=byDay[it.date]||[]).push(it.place)}});
 $("dayRoute").innerHTML=Object.keys(byDay).sort().map(function(d){return '<a class="btn mole" href="'+escA(moleRoute(byDay[d].slice(0,9)))+'">🐾 '+esc(fmtDate(d))+' 일정 경로 ('+Math.min(byDay[d].length,9)+'곳)</a>'}).join("");
-box.innerHTML=items.map(function(it){
+var LIMIT=4;
+if(editingId!==null&&items.findIndex(function(x){return String(x.id)===editingId})>=LIMIT)showAll=true;
+var vis=showAll?items:items.slice(0,LIMIT);
+var moreBtn=items.length>LIMIT?'<button type="button" class="more" data-act="more">'+(showAll?'접기 ▲':'더보기 ▼ ('+(items.length-LIMIT)+'개 더)')+'</button>':'';
+box.innerHTML=vis.map(function(it){
 var p=it.place?'<em>📍 '+esc(it.place)+'</em><br><a class="btn mole" href="'+escA(moleRoute([it.place]))+'">🐾 내 위치에서 길찾기</a><a class="btn kakao" target="_blank" rel="noopener" href="'+kakaoSearch(it.place)+'">카카오맵</a><a class="btn naver" target="_blank" rel="noopener" href="'+naverSearch(it.place)+'">네이버지도</a>':'';
 var m=it.memo?'<span class="memo">📝 '+esc(it.memo)+'</span>':'';
 if(String(it.id)===editingId){return '<div class="item"><div class="info"><div class="row"><div><label>날짜</label><input type="date" id="ed-date" value="'+escA(it.date)+'"></div><div><label>시간</label><input type="time" id="ed-time" value="'+escA(String(it.time||"").slice(0,5))+'"></div></div><label>일정</label><input id="ed-title" value="'+escA(it.title)+'"><label>가게명 또는 주소</label><input id="ed-place" value="'+escA(it.place||"")+'"><label>메모</label><input id="ed-memo" maxlength="200" value="'+escA(it.memo||"")+'"><button data-act="save" data-id="'+escA(it.id)+'">저장</button><button class="gold" data-act="cancel" data-id="'+escA(it.id)+'">취소</button></div></div>'}
 return '<div class="item'+(it.done?' done':'')+'"><input type="checkbox" data-act="tog" data-id="'+escA(it.id)+'"'+(it.done?' checked':'')+' aria-label="다녀왔어요"><div class="when">'+esc(fmtDate(it.date))+'<small>'+esc(String(it.time||"").slice(0,5))+'</small></div><div class="info"><b>'+esc(it.title)+'</b>'+m+p+'</div><div class="acts"><button class="gold" data-act="edit" data-id="'+escA(it.id)+'" aria-label="수정">수정</button><button class="red" data-act="del" data-id="'+escA(it.id)+'" aria-label="삭제">삭제</button></div></div>'
-}).join("");
+}).join("")+moreBtn;
 }
 function doDel(id){
 status("삭제 중…");
@@ -279,6 +575,7 @@ req("trip_items","DELETE","?id=eq."+enc(id)).then(chg).then(function(){items=ite
 $("list").addEventListener("click",function(e){
 var a=e.target.getAttribute&&e.target.getAttribute("data-act"),id=e.target.getAttribute&&e.target.getAttribute("data-id");
 if(!a)return;
+if(a==="more"){showAll=!showAll;render();return}
 if(id&&!/^[\w-]+$/.test(id))return;
 var fail=function(er,re){status("저장하지 못했어요. "+why(er));if(re)load()};
 if(a==="seed"){status("저장 중…");req("trip_items","POST","",DEFAULTS).then(function(r){items=r||[];status("");render()}).catch(function(er){fail(er,false)})}
@@ -299,7 +596,7 @@ if(!t){$("title").focus();return}
 var row={date:$("date").value||"2026-12-25",time:$("time").value||"00:00",title:t,place:$("place").value.trim()};
 var m=$("memo").value.trim();if(m)row.memo=m;
 status("저장 중…");
-req("trip_items","POST","",row).then(chg).then(function(r){items.push(r[0]);status("");render();$("title").value="";$("place").value="";$("memo").value=""}).catch(function(er){status("저장하지 못했어요. "+why(er))});
+req("trip_items","POST","",row).then(chg).then(function(r){items.push(r[0]);status("일정을 추가했어요");render();$("title").value="";$("place").value="";$("memo").value="";setAdd(false)}).catch(function(er){status("저장하지 못했어요. "+why(er))});
 });
 
 /* ---------- 준비물 체크리스트 ---------- */
@@ -336,6 +633,27 @@ $("mRoute").addEventListener("click",function(){
 location.href=moleRoute([$("to").value.trim()||"광주 유스퀘어"]);
 });
 
+/* ---------- 화면 이동 (☰ 메뉴) ---------- */
+var VIEWS=["home","route","pack","tree"];
+function showView(){
+var v=location.hash.slice(1);if(VIEWS.indexOf(v)<0)v="home";
+var els=document.querySelectorAll("[data-view]");
+for(var i=0;i<els.length;i++)els[i].classList.toggle("on",els[i].getAttribute("data-view")===v);
+var ls=document.querySelectorAll("#drawer [data-go]");
+for(var j=0;j<ls.length;j++){if(ls[j].getAttribute("data-go")===v)ls[j].setAttribute("aria-current","page");else ls[j].removeAttribute("aria-current")}
+if(v==="tree")loadTree();
+closeDrawer();window.scrollTo(0,0);
+}
+var menuBtn=$("menuBtn"),drawer=$("drawer");
+function closeDrawer(){drawer.hidden=true;menuBtn.setAttribute("aria-expanded","false")}
+menuBtn.addEventListener("click",function(e){e.stopPropagation();var open=drawer.hidden;drawer.hidden=!open;menuBtn.setAttribute("aria-expanded",open?"true":"false");if(open){panel.hidden=true;gear.setAttribute("aria-expanded","false")}});
+drawer.addEventListener("click",function(e){e.stopPropagation();if(e.target.closest&&e.target.closest("a"))closeDrawer()});
+document.addEventListener("click",closeDrawer);
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDrawer()});
+window.addEventListener("hashchange",showView);
+function setAdd(open){$("addCard").hidden=!open;$("addToggle").setAttribute("aria-expanded",open?"true":"false");$("addToggle").textContent=open?"✕ 일정 추가 닫기":"＋ 일정 추가하기";if(open)$("title").focus()}
+$("addToggle").addEventListener("click",function(){setAdd($("addCard").hidden)});
+
 /* ---------- 테마 ---------- */
 var THEMES={winter:{p:["❄","❅","❆"],rise:false},spring:{p:["🌸","🌷","🌼"],rise:false},summer:{p:["○","◦","✧"],rise:true},autumn:{p:["🍁","🍂","🍃"],rise:false}};
 function sget(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
@@ -356,7 +674,7 @@ buildParticles(name);
 }
 var gear=$("gear"),panel=$("panel");
 function closePanel(){panel.hidden=true;gear.setAttribute("aria-expanded","false")}
-gear.addEventListener("click",function(e){e.stopPropagation();var open=panel.hidden;panel.hidden=!open;gear.setAttribute("aria-expanded",open?"true":"false")});
+gear.addEventListener("click",function(e){e.stopPropagation();closeDrawer();var open=panel.hidden;panel.hidden=!open;gear.setAttribute("aria-expanded",open?"true":"false")});
 panel.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest&&e.target.closest("[data-theme-btn]");if(b)applyTheme(b.getAttribute("data-theme-btn"))});
 document.addEventListener("click",closePanel);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanel()});
@@ -406,6 +724,7 @@ $("wxDate").value=$("cdDate").value;
 $("cdDate").addEventListener("change",function(){sset("tripTarget",$("cdDate").value);$("wxDate").value=$("cdDate").value;tick();loadWx()});
 $("cdName").addEventListener("input",function(){sset("tripTargetName",$("cdName").value.trim());tick()});
 function tick(){
+updateLit();
 var d=$("cdDate").value,nm=$("cdName").value.trim();
 if(!d){$("countTitle").textContent="⏰ 카운트다운";$("count").innerHTML="";$("countMsg").textContent="목표 날짜를 골라 주세요.";return}
 var p=d.split("-"),target=new Date(+p[0],+p[1]-1,+p[2],0,0,0).getTime(),diff=target-Date.now();
@@ -420,8 +739,100 @@ $("count").innerHTML=c(dd,"일")+c(h,"시간")+c(m,"분")+c(sec,"초");
 $("countMsg").textContent=fmtDate(d)+" 0시까지 남은 시간이에요";
 }
 
-render();renderCk();load();loadCk();tick();loadWx();setInterval(tick,1000);
+/* ---------- 크리스마스 트리 ---------- */
+/* 점등 시각: 2026-12-25 00:00 (한국 시간). 주소 끝에 ?lit=1 을 붙이면 점등된 모습을 미리 볼 수 있어요 */
+var LIGHT_AT=Date.UTC(2026,11,24,15,0,0);
+var FORCE_LIT=/[?&]lit=1(&|$)/.test(location.search);
+var KINDS=[["hamster","햄스터"],["mole","두더지"],["quokka","쿼카"],["capybara","카피바라"],["guineapig","기니피그"],["dog","강아지"],["cat","고양이"],["santa","산타"],["rudolph","루돌프"],["snowman","눈사람"],["star","별"],["heart","하트"],["gift","선물"],["stocking","양말"],["candy","지팡이 사탕"],["bell","방울"]];
+var KMAP={};KINDS.forEach(function(k){KMAP[k[0]]=k[1]});
+var BULBS=[[118,112],[134,118],[150,120],[166,118],[182,112],[96,182],[123,190.3],[150,193],[177,190.3],[204,182],[78,272],[114,282.5],[150,286],[186,282.5],[222,272]];
+var BCOL=["#ff4d4d","#ffd93b","#5ec8ff","#ff8ad8","#7dff8a"];
+var orns=[],selKind=null,pend=null,viewId=null,treeErrOn=false,MAXORN=150;
+function pad(n){return n<10?"0"+n:""+n}
+function svgUse(k){return '<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#o-'+k+'"/></svg>'}
+function mineIds(){try{return JSON.parse(sget("treeMine","[]"))||[]}catch(e){return []}}
+function addMine(id){var a=mineIds();a.push(String(id));sset("treeMine",JSON.stringify(a.slice(-200)))}
+function isMine(id){return mineIds().indexOf(String(id))>=0}
+function treeWhy(e){
+var m=String(e&&e.message||e);
+if((e&&e.status===404)||/relation|does not exist|schema cache|tree_ornaments/i.test(m))return "트리 장식 테이블(tree_ornaments)이 아직 없어요. Supabase에서 만들어 주세요.";
+return why(e)}
+function updateLit(){
+var real=Date.now()>=LIGHT_AT,lit=real||FORCE_LIT,el=$("treeState");
+$("treeStage").classList.toggle("lit",lit);
+$("treeBannerBox").hidden=real;
+if(lit){el.textContent=real?"✨ 트리에 불이 켜졌어요! 메리 크리스마스 🎄":"✨ 점등 미리보기예요 (진짜 점등은 12월 25일 0시)"}
+else{var s=Math.max(0,Math.floor((LIGHT_AT-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+el.textContent="🌙 12월 25일 0시에 점등돼요 · "+d+"일 "+pad(h)+"시간 "+pad(m)+"분 남았어요"}
+}
+function renderTree(){
+var mine=mineIds();
+var html=orns.map(function(o){
+var x=Math.max(0,Math.min(100,+o.x||50)),y=Math.max(0,Math.min(100,+o.y||50)),k=KMAP[o.kind]?o.kind:"star";
+var lab=KMAP[k]+" 장식"+(o.name?", "+o.name:"")+(o.msg?": "+o.msg:"");
+return '<button type="button" class="orn'+(mine.indexOf(String(o.id))>=0?' mine':'')+'" data-orn="'+escA(o.id)+'" style="left:'+x+'%;top:'+y+'%" aria-label="'+escA(lab)+'">'+svgUse(k)+'</button>'}).join("");
+if(pend)html+='<div class="orn ghost" style="left:'+pend.x+'%;top:'+pend.y+'%">'+svgUse(pend.k)+'</div>';
+$("treeOrns").innerHTML=html;
+var list=orns.slice().sort(function(a,b){return (Number(b.id)||0)-(Number(a.id)||0)});
+$("treeCnt").textContent=orns.length?"("+orns.length+")":"";
+$("tmList").innerHTML=list.length?list.map(function(o){var k=KMAP[o.kind]?o.kind:"star";
+return '<div class="tm"><span class="tmi">'+svgUse(k)+'</span><div><b>'+esc(o.name||"이름 없음")+'</b> <small>· '+KMAP[k]+'</small><br>'+(o.msg?esc(o.msg):'<small>(한마디 없음)</small>')+'</div></div>'}).join(""):'<div class="empty">아직 달린 장식이 없어요. 첫 장식을 달아 보세요 🎅</div>';
+}
+function loadTree(){return req("tree_ornaments","GET","?select=*&order=id.asc").then(function(r){orns=r||[];if(treeErrOn){$("treeSt").textContent="";treeErrOn=false}renderTree()}).catch(function(e){treeErrOn=true;$("treeSt").textContent="장식을 불러오지 못했어요. "+treeWhy(e);renderTree()})}
+function inTree(px,py){if(py<58||py>318)return false;return Math.abs(px-150)<=(py-48)/272*105-4}
+$("treeWrap").addEventListener("click",function(e){
+var b=e.target.closest&&e.target.closest("[data-orn]");
+if(b){openOrn(b.getAttribute("data-orn"));return}
+if(!selKind){$("treeSt").textContent="아래에서 달고 싶은 장식을 먼저 골라 주세요 👇";return}
+if(orns.length>=MAXORN){$("treeSt").textContent="트리가 가득 찼어요! 🎄";return}
+var r=$("treeWrap").getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+if(!inTree(fx*300,fy*380)){$("treeSt").textContent="트리 위를 눌러서 달아 주세요 🌲";return}
+pend={k:selKind,x:Math.round(fx*1000)/10,y:Math.round(fy*1000)/10};
+renderTree();openAdd();
+});
+function openAdd(){
+$("orPrev").innerHTML=svgUse(pend.k);
+$("orDlgT").textContent=KMAP[pend.k]+" 장식 달기";
+$("orName").value=sget("treeName","");$("orMsg").value="";$("orErr").textContent="";
+var d=$("orDlg");if(d.showModal)d.showModal();$("orMsg").focus();
+}
+$("orDlg").addEventListener("close",function(){if(pend){pend=null;renderTree()}});
+$("orCancel").addEventListener("click",function(){$("orDlg").close()});
+$("orSave").addEventListener("click",function(){
+if(!pend)return;
+var row={kind:pend.k,x:pend.x,y:pend.y,name:$("orName").value.trim().slice(0,10),msg:$("orMsg").value.trim().slice(0,60)};
+sset("treeName",row.name);
+var btn=$("orSave");btn.disabled=true;$("orErr").textContent="저장 중…";
+req("tree_ornaments","POST","",row).then(chg).then(function(r){addMine(r[0].id);orns.push(r[0]);pend=null;btn.disabled=false;$("orDlg").close();$("treeSt").textContent="장식을 달았어요! 🎁";renderTree()}).catch(function(er){btn.disabled=false;$("orErr").textContent="저장하지 못했어요. "+treeWhy(er)});
+});
+$("orMsg").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();$("orSave").click()}});
+function openOrn(id){
+var o=null;for(var i=0;i<orns.length;i++)if(String(orns[i].id)===String(id))o=orns[i];
+if(!o)return;viewId=String(o.id);
+var k=KMAP[o.kind]?o.kind:"star";
+$("ovBody").innerHTML='<div class="orPrev">'+svgUse(k)+'</div><p style="margin:8px 0 2px"><b>'+esc(o.name||"이름 없음")+'</b> <small style="color:var(--note)">· '+KMAP[k]+'</small></p><p style="margin:4px 0 10px;word-break:break-all;line-height:1.6">'+(o.msg?esc(o.msg):'<small style="color:var(--note)">(남긴 한마디가 없어요)</small>')+'</p>';
+$("ovDel").hidden=!isMine(o.id);
+var d=$("ovDlg");if(d.showModal)d.showModal();
+}
+$("ovClose").addEventListener("click",function(){$("ovDlg").close()});
+$("ovDel").addEventListener("click",function(){
+if(!viewId||!isMine(viewId))return;var id=viewId;
+req("tree_ornaments","DELETE","?id=eq."+enc(id)).then(chg).then(function(){orns=orns.filter(function(o){return String(o.id)!==id});$("ovDlg").close();$("treeSt").textContent="장식을 뗐어요";renderTree()}).catch(function(er){$("ovDlg").close();$("treeSt").textContent="떼지 못했어요. "+treeWhy(er)});
+});
+$("pal").innerHTML=KINDS.map(function(k){return '<button type="button" class="pk" data-k="'+k[0]+'" aria-pressed="false">'+svgUse(k[0])+'<span>'+k[1]+'</span></button>'}).join("");
+$("pal").addEventListener("click",function(e){
+var b=e.target.closest&&e.target.closest("[data-k]");if(!b)return;
+var k=b.getAttribute("data-k");selKind=selKind===k?null:k;
+var bs=$("pal").querySelectorAll("[data-k]");
+for(var i=0;i<bs.length;i++)bs[i].setAttribute("aria-pressed",bs[i].getAttribute("data-k")===selKind?"true":"false");
+$("treeSt").textContent=selKind?"「"+KMAP[selKind]+"」 선택! 이제 트리에서 달고 싶은 곳을 눌러 보세요 🎄":"";
+});
+$("bulbs").innerHTML=BULBS.map(function(b,i){return '<circle class="bulb" cx="'+b[0]+'" cy="'+b[1]+'" r="4.2" style="--c:'+BCOL[i%5]+';animation-delay:'+((i*0.23)%1.6).toFixed(2)+'s"/>'}).join("");
+renderTree();
+
+showView();render();renderCk();load();loadCk();tick();loadWx();setInterval(tick,1000);
 setInterval(function(){if(editingId===null&&!document.hidden){load();loadCk()}},20000);
+setInterval(function(){if(!document.hidden&&!pend&&location.hash==="#tree")loadTree()},20000);
 })();
 </script>
 </body>
