@@ -138,7 +138,7 @@ dialog.dlg.form .dq{justify-content:center}
 <a href="#home" data-go="home">🏠 홈</a>
 <a href="#route" data-go="route">🚗 길찾기</a>
 <a href="#pack" data-go="pack">🎒 준비물</a>
-<a href="#tree" data-go="tree">🎄 트리 꾸미기</a>
+<a href="#tree" data-go="tree" id="treeMenu">🎄 트리 꾸미기</a>
 <hr>
 <a href="../sangmu-map/?from=guide">🐾 두더지 길찾기 지도</a>
 </nav>
@@ -278,7 +278,7 @@ dialog.dlg::backdrop{background:#0006}
 
 <section class="card" data-view="tree">
 <div class="treeHead">
-<h2>🎄 크리스마스 트리 꾸미기</h2>
+<h2 id="treeH2">🎄 크리스마스 트리 꾸미기</h2>
 <a class="btn gold homeBtn" href="#home">← 홈으로</a>
 </div>
 <p class="treeState" id="treeState"></p>
@@ -769,6 +769,8 @@ $("treeBannerBox").hidden=closed;
 $("tbTitle").textContent=real?"✨ 점등된 트리 보러가기":"트리 꾸미기 바로가기";
 $("tbSub").textContent=real?"메리 크리스마스! 트리에 불이 켜졌어요. 오늘 밤 12시까지 장식을 달 수 있어요.":"12월 25일 0시에 불이 켜져요. 장식을 달고 한마디를 남겨 보세요!";
 $("pal").hidden=closed;$("treeHint").hidden=closed;$("treeWrap").classList.toggle("ro",closed);
+$("treeMenu").textContent=closed?"🎄 지난 크리스마스 트리":"🎄 트리 꾸미기";
+$("treeH2").textContent=closed?"🎄 지난 크리스마스 트리":"🎄 크리스마스 트리 꾸미기";
 if(closed&&selKind)selKind=null;
 if(closed){el.textContent="🎄 꾸미기가 끝났어요. 모두가 남긴 장식과 한마디를 구경해 보세요";return}
 if(lit){el.textContent=real?"✨ 트리에 불이 켜졌어요! 오늘 밤 12시까지 장식을 달 수 있어요 🎄":"✨ 점등 미리보기예요 (진짜 점등은 12월 25일 0시)"}
