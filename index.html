@@ -41,6 +41,8 @@ button.red,a.red{background:var(--primary)}
 button.gold,a.gold{background:var(--accent);color:var(--accent-ink)}
 .kakao{background:#fee500!important;color:#191919!important}
 .naver{background:#03c75a!important}
+.mole{background:#6b4a33!important;color:#f7ecd9!important}
+.dayroute{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
 .item{display:flex;gap:10px;align-items:flex-start;border-bottom:2px dashed var(--dash);padding:10px 0}
 .item:last-child{border:0}
 .when{min-width:92px;color:var(--primary);font-weight:800;font-size:.9rem}
@@ -156,6 +158,7 @@ dialog.dlg::backdrop{background:#0006}
 <input id="to" value="광주 유스퀘어">
 <button class="kakao" id="kRoute">카카오맵 길찾기</button>
 <button class="naver" id="nRoute">네이버지도 길찾기</button>
+<button class="mole" id="mRoute">🐾 내 위치에서 두더지 길찾기</button>
 <p class="note">정확한 소요 시간은 각 지도 어플의 도착 예정시간을 참조하라둡!</p>
 </section>
 
@@ -177,6 +180,7 @@ dialog.dlg::backdrop{background:#0006}
 <section class="card">
 <h2>📅 여행 일정</h2>
 <p class="note">여기서 추가·수정·삭제한 일정은 같은 주소를 여는 모든 사람에게 보여요.</p>
+<div class="dayroute" id="dayRoute"></div>
 <div id="list"></div>
 <p class="note" id="st" role="status"></p>
 </section>
@@ -247,17 +251,22 @@ return m.slice(0,120)}
 var days=["일","월","화","수","목","금","토"];
 function fmtDate(d){var p=d.split("-");if(p.length<3)return d;var dt=new Date(+p[0],+p[1]-1,+p[2]);return (+p[1])+"월 "+(+p[2])+"일 ("+days[dt.getDay()]+")"}
 function kakaoSearch(q){return "https://map.kakao.com/?q="+enc(q)}
+/* 두더지 길찾기: 같은 사이트라 같은 탭에서 열면 뒤로가기로 돌아와요 */
+function moleRoute(places){return "../sangmu-map/?from=guide&gps=1&to="+enc(places.join("|"))}
 function naverSearch(q){return "https://map.naver.com/p/search/"+enc(q)}
 
 /* ---------- 일정 ---------- */
 function load(){return req("trip_items","GET","?select=*&order=date.asc,time.asc,id.asc").then(function(rows){items=rows||[];loaded=true;status("");render()}).catch(function(e){loaded=true;status("일정을 불러오지 못했어요. "+why(e));render()})}
 function render(){
-var box=$("list");
+var box=$("list");$("dayRoute").innerHTML="";
 if(!loaded&&!items.length){box.innerHTML='<div class="empty">불러오는 중… 🎅</div>';return}
 if(!items.length){box.innerHTML='<div class="empty">아직 일정이 없어요. 위에서 추가하거나<br><button data-act="seed">기본 일정 3개 넣기</button></div>';return}
 items.sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time)});
+/* 날짜별로 '다녀오지 않은' 일정의 장소를 시간순으로 이어서 경로 버튼 만들기 */
+var byDay={};items.forEach(function(it){if(it.place&&!it.done){(byDay[it.date]=byDay[it.date]||[]).push(it.place)}});
+$("dayRoute").innerHTML=Object.keys(byDay).sort().map(function(d){return '<a class="btn mole" href="'+escA(moleRoute(byDay[d].slice(0,9)))+'">🐾 '+esc(fmtDate(d))+' 일정 경로 ('+Math.min(byDay[d].length,9)+'곳)</a>'}).join("");
 box.innerHTML=items.map(function(it){
-var p=it.place?'<em>📍 '+esc(it.place)+'</em><br><a class="btn kakao" target="_blank" rel="noopener" href="'+kakaoSearch(it.place)+'">카카오맵</a><a class="btn naver" target="_blank" rel="noopener" href="'+naverSearch(it.place)+'">네이버지도</a>':'';
+var p=it.place?'<em>📍 '+esc(it.place)+'</em><br><a class="btn mole" href="'+escA(moleRoute([it.place]))+'">🐾 내 위치에서 길찾기</a><a class="btn kakao" target="_blank" rel="noopener" href="'+kakaoSearch(it.place)+'">카카오맵</a><a class="btn naver" target="_blank" rel="noopener" href="'+naverSearch(it.place)+'">네이버지도</a>':'';
 var m=it.memo?'<span class="memo">📝 '+esc(it.memo)+'</span>':'';
 if(String(it.id)===editingId){return '<div class="item"><div class="info"><div class="row"><div><label>날짜</label><input type="date" id="ed-date" value="'+escA(it.date)+'"></div><div><label>시간</label><input type="time" id="ed-time" value="'+escA(String(it.time||"").slice(0,5))+'"></div></div><label>일정</label><input id="ed-title" value="'+escA(it.title)+'"><label>가게명 또는 주소</label><input id="ed-place" value="'+escA(it.place||"")+'"><label>메모</label><input id="ed-memo" maxlength="200" value="'+escA(it.memo||"")+'"><button data-act="save" data-id="'+escA(it.id)+'">저장</button><button class="gold" data-act="cancel" data-id="'+escA(it.id)+'">취소</button></div></div>'}
 return '<div class="item'+(it.done?' done':'')+'"><input type="checkbox" data-act="tog" data-id="'+escA(it.id)+'"'+(it.done?' checked':'')+' aria-label="다녀왔어요"><div class="when">'+esc(fmtDate(it.date))+'<small>'+esc(String(it.time||"").slice(0,5))+'</small></div><div class="info"><b>'+esc(it.title)+'</b>'+m+p+'</div><div class="acts"><button class="gold" data-act="edit" data-id="'+escA(it.id)+'" aria-label="수정">수정</button><button class="red" data-act="del" data-id="'+escA(it.id)+'" aria-label="삭제">삭제</button></div></div>'
@@ -321,6 +330,10 @@ $("nRoute").addEventListener("click",function(){
 var f=$("from").value.trim(),t=$("to").value.trim()||"광주 유스퀘어";
 if(!f){$("from").focus();return}
 window.open("https://map.naver.com/p/search/"+enc(f+" 에서 "+t+" 길찾기"),"_blank","noopener");
+});
+
+$("mRoute").addEventListener("click",function(){
+location.href=moleRoute([$("to").value.trim()||"광주 유스퀘어"]);
 });
 
 /* ---------- 테마 ---------- */
