@@ -109,6 +109,9 @@ button.gold,a.gold{background:var(--accent);color:var(--accent-ink)}
 .tm div{min-width:0;word-break:break-all;line-height:1.5}
 .tm small{color:var(--note)}
 .tmList{max-height:360px;overflow:auto}
+.pal[hidden]{display:none}
+[hidden]{display:none!important}
+.treeWrap.ro{cursor:default}
 dialog.dlg.form{text-align:left}
 dialog.dlg.form .dq{justify-content:center}
 .orPrev{display:flex;justify-content:center}
@@ -208,7 +211,7 @@ dialog.dlg::backdrop{background:#0006}
 <div data-view="home" id="treeBannerBox" hidden>
 <a class="treeBanner" href="#tree" id="treeBanner">
 <span class="tb-ico" aria-hidden="true">🎄</span>
-<span><b>트리 꾸미기 바로가기</b><small>12월 25일 0시에 불이 켜져요. 장식을 달고 한마디를 남겨 보세요!</small></span>
+<span><b id="tbTitle">트리 꾸미기 바로가기</b><small id="tbSub">12월 25일 0시에 불이 켜져요. 장식을 달고 한마디를 남겨 보세요!</small></span>
 <span class="tb-go" aria-hidden="true">➜</span>
 </a>
 </div>
@@ -298,7 +301,7 @@ dialog.dlg::backdrop{background:#0006}
 <div class="orns" id="treeOrns"></div>
 </div>
 </div>
-<p class="note">① 아래에서 달고 싶은 장식을 고르고 ② 트리의 마음에 드는 곳을 눌러 ③ 한마디를 남겨요. 달린 장식을 누르면 남긴 말을 볼 수 있어요. 내가 단 장식은 작은 흰 점이 보이고, 직접 뗄 수 있어요.</p>
+<p class="note" id="treeHint">① 아래에서 달고 싶은 장식을 고르고 ② 트리의 마음에 드는 곳을 눌러 ③ 한마디를 남겨요. 달린 장식을 누르면 남긴 말을 볼 수 있어요. 내가 단 장식은 작은 흰 점이 보이고, 직접 뗄 수 있어요.</p>
 <div class="pal" id="pal" role="group" aria-label="장식 고르기"></div>
 <p class="note" id="treeSt" role="status"></p>
 </section>
@@ -742,6 +745,8 @@ $("countMsg").textContent=fmtDate(d)+" 0시까지 남은 시간이에요";
 /* ---------- 크리스마스 트리 ---------- */
 /* 점등 시각: 2026-12-25 00:00 (한국 시간). 주소 끝에 ?lit=1 을 붙이면 점등된 모습을 미리 볼 수 있어요 */
 var LIGHT_AT=Date.UTC(2026,11,24,15,0,0);
+/* 꾸미기 마감: 2026-12-26 00:00 (한국 시간). 이후에는 보기만 가능 */
+var CLOSE_AT=Date.UTC(2026,11,25,15,0,0);
 var FORCE_LIT=/[?&]lit=1(&|$)/.test(location.search);
 var KINDS=[["hamster","햄스터"],["mole","두더지"],["quokka","쿼카"],["capybara","카피바라"],["guineapig","기니피그"],["dog","강아지"],["cat","고양이"],["santa","산타"],["rudolph","루돌프"],["snowman","눈사람"],["star","별"],["heart","하트"],["gift","선물"],["stocking","양말"],["candy","지팡이 사탕"],["bell","방울"]];
 var KMAP={};KINDS.forEach(function(k){KMAP[k[0]]=k[1]});
@@ -758,10 +763,15 @@ var m=String(e&&e.message||e);
 if((e&&e.status===404)||/relation|does not exist|schema cache|tree_ornaments/i.test(m))return "트리 장식 테이블(tree_ornaments)이 아직 없어요. Supabase에서 만들어 주세요.";
 return why(e)}
 function updateLit(){
-var real=Date.now()>=LIGHT_AT,lit=real||FORCE_LIT,el=$("treeState");
+var now=Date.now(),real=now>=LIGHT_AT,closed=now>=CLOSE_AT,lit=real||FORCE_LIT,el=$("treeState");
 $("treeStage").classList.toggle("lit",lit);
-$("treeBannerBox").hidden=real;
-if(lit){el.textContent=real?"✨ 트리에 불이 켜졌어요! 메리 크리스마스 🎄":"✨ 점등 미리보기예요 (진짜 점등은 12월 25일 0시)"}
+$("treeBannerBox").hidden=closed;
+$("tbTitle").textContent=real?"✨ 점등된 트리 보러가기":"트리 꾸미기 바로가기";
+$("tbSub").textContent=real?"메리 크리스마스! 트리에 불이 켜졌어요. 오늘 밤 12시까지 장식을 달 수 있어요.":"12월 25일 0시에 불이 켜져요. 장식을 달고 한마디를 남겨 보세요!";
+$("pal").hidden=closed;$("treeHint").hidden=closed;$("treeWrap").classList.toggle("ro",closed);
+if(closed&&selKind)selKind=null;
+if(closed){el.textContent="🎄 꾸미기가 끝났어요. 모두가 남긴 장식과 한마디를 구경해 보세요";return}
+if(lit){el.textContent=real?"✨ 트리에 불이 켜졌어요! 오늘 밤 12시까지 장식을 달 수 있어요 🎄":"✨ 점등 미리보기예요 (진짜 점등은 12월 25일 0시)"}
 else{var s=Math.max(0,Math.floor((LIGHT_AT-Date.now())/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
 el.textContent="🌙 12월 25일 0시에 점등돼요 · "+d+"일 "+pad(h)+"시간 "+pad(m)+"분 남았어요"}
 }
@@ -783,6 +793,7 @@ function inTree(px,py){if(py<58||py>318)return false;return Math.abs(px-150)<=(p
 $("treeWrap").addEventListener("click",function(e){
 var b=e.target.closest&&e.target.closest("[data-orn]");
 if(b){openOrn(b.getAttribute("data-orn"));return}
+if(Date.now()>=CLOSE_AT)return;
 if(!selKind){$("treeSt").textContent="아래에서 달고 싶은 장식을 먼저 골라 주세요 👇";return}
 if(orns.length>=MAXORN){$("treeSt").textContent="트리가 가득 찼어요! 🎄";return}
 var r=$("treeWrap").getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
@@ -800,6 +811,7 @@ $("orDlg").addEventListener("close",function(){if(pend){pend=null;renderTree()}}
 $("orCancel").addEventListener("click",function(){$("orDlg").close()});
 $("orSave").addEventListener("click",function(){
 if(!pend)return;
+if(Date.now()>=CLOSE_AT){$("orErr").textContent="꾸미기 시간이 끝났어요 🎄";return}
 var row={kind:pend.k,x:pend.x,y:pend.y,name:$("orName").value.trim().slice(0,10),msg:$("orMsg").value.trim().slice(0,60)};
 sset("treeName",row.name);
 var btn=$("orSave");btn.disabled=true;$("orErr").textContent="저장 중…";
@@ -811,12 +823,12 @@ var o=null;for(var i=0;i<orns.length;i++)if(String(orns[i].id)===String(id))o=or
 if(!o)return;viewId=String(o.id);
 var k=KMAP[o.kind]?o.kind:"star";
 $("ovBody").innerHTML='<div class="orPrev">'+svgUse(k)+'</div><p style="margin:8px 0 2px"><b>'+esc(o.name||"이름 없음")+'</b> <small style="color:var(--note)">· '+KMAP[k]+'</small></p><p style="margin:4px 0 10px;word-break:break-all;line-height:1.6">'+(o.msg?esc(o.msg):'<small style="color:var(--note)">(남긴 한마디가 없어요)</small>')+'</p>';
-$("ovDel").hidden=!isMine(o.id);
+$("ovDel").hidden=!isMine(o.id)||Date.now()>=CLOSE_AT;
 var d=$("ovDlg");if(d.showModal)d.showModal();
 }
 $("ovClose").addEventListener("click",function(){$("ovDlg").close()});
 $("ovDel").addEventListener("click",function(){
-if(!viewId||!isMine(viewId))return;var id=viewId;
+if(!viewId||!isMine(viewId)||Date.now()>=CLOSE_AT)return;var id=viewId;
 req("tree_ornaments","DELETE","?id=eq."+enc(id)).then(chg).then(function(){orns=orns.filter(function(o){return String(o.id)!==id});$("ovDlg").close();$("treeSt").textContent="장식을 뗐어요";renderTree()}).catch(function(er){$("ovDlg").close();$("treeSt").textContent="떼지 못했어요. "+treeWhy(er)});
 });
 $("pal").innerHTML=KINDS.map(function(k){return '<button type="button" class="pk" data-k="'+k[0]+'" aria-pressed="false">'+svgUse(k[0])+'<span>'+k[1]+'</span></button>'}).join("");
